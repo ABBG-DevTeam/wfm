@@ -1,0 +1,25 @@
+# Promtail: Docker 컨테이너들의 stdout 로그를 모아 Loki로 보낸다.
+# docker_sd로 실행 중인 컨테이너를 자동 발견하고, 컨테이너 이름을 라벨로 붙인다.
+server:
+  http_listen_port: 9080
+  grpc_listen_port: 0
+
+positions:
+  filename: /tmp/positions.yaml
+
+clients:
+  - url: http://loki:3100/loki/api/v1/push
+
+scrape_configs:
+  - job_name: docker
+    docker_sd_configs:
+      - host: unix:///var/run/docker.sock
+        refresh_interval: 5s
+    relabel_configs:
+      # 컨테이너 이름(/p-m-gateway-1)에서 앞 슬래시 제거 → container 라벨
+      - source_labels: ['__meta_docker_container_name']
+        regex: '/(.*)'
+        target_label: 'container'
+      # compose 서비스명을 service 라벨로
+      - source_labels: ['__meta_docker_container_label_com_docker_compose_service']
+        target_label: 'service'

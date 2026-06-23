@@ -1,0 +1,9 @@
+# Grafana가 부팅 시 자동으로 Loki를 데이터소스로 등록(provisioning).
+apiVersion: 1
+datasources:
+  - name: Loki
+    type: loki
+    access: proxy
+    url: http://loki:3100
+    isDefault: true
+    editable: true
