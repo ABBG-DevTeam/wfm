@@ -1,0 +1,852 @@
+{
+  "brand": {
+    "name": "WFM Safety",
+    "console": "Safety Console"
+  },
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "close": "Close",
+    "search": "Search",
+    "select": "Select",
+    "edit": "Edit",
+    "delete": "Delete",
+    "add": "Add",
+    "register": "Register",
+    "detail": "Details",
+    "more": "See all",
+    "logout": "Log out",
+    "loading": "Loading…",
+    "noData": "No data available.",
+    "excelDownload": "Export to Excel",
+    "download": "Download",
+    "keyword": "Keyword",
+    "total": "Total",
+    "target": "Target",
+    "current": "Current",
+    "achievement": "Achieved",
+    "under": "under",
+    "unit": "Unit",
+    "vsPrevMonth": "vs. last month",
+    "vsPrevQuarter": "vs. last quarter",
+    "all": "All",
+    "no": "No.",
+    "createdAt": "Registered",
+    "updatedAt": "Updated",
+    "count": "Cases",
+    "score": "Score",
+    "rank": "Rank",
+    "listTotal": "{{total}} total (page {{page}} of {{pages}})",
+    "perPage": "{{n}} per page",
+    "unitOf": {
+      "case": "cases",
+      "point": "pts",
+      "day": "days",
+      "person": "people",
+      "company": "companies",
+      "machine": "units",
+      "percent": "%",
+      "unit": "units"
+    },
+    "themeToggle": "Toggle theme",
+    "pagination": "Pagination",
+    "prevPage": "Previous page",
+    "nextPage": "Next page",
+    "saved": "Saved.",
+    "noDataHint": "Nothing has been registered yet. Add the first record.",
+    "noDataSearchHint": "No results match your search. Try a different keyword or filter.",
+    "retry": "Retry",
+    "errorNetwork": "Cannot reach the server",
+    "errorLoad": "Failed to load the list",
+    "errorRetryHint": "Please try again shortly.",
+    "deleted": "Deleted.",
+    "deactivated": "Deactivated (has references).",
+    "errorDelete": "Failed to delete.",
+    "notFoundTitle": "Item not found",
+    "notFoundHint": "It may have been deleted or the address is wrong.",
+    "backToList": "Back to list",
+    "errorSave": "Failed to save."
+  },
+  "language": {
+    "label": "Language",
+    "switchTo": "Switch to {{lang}}"
+  },
+  "nav": {
+    "field": "Sites",
+    "dashboard": "Dashboards",
+    "dashboardAbove": "Prime Contractor",
+    "dashboardUnder": "Subcontractor",
+    "dashboardEngineer": "Technician",
+    "above": "Prime Contractors",
+    "aboveAttendance": "Attendance",
+    "aboveMachine": "Machinery",
+    "under": "Subcontractors",
+    "engineer": "Technicians",
+    "diagnostic": "Assessments",
+    "diagnosticDeducted": "Demerits",
+    "diagnosticIncrease": "Merits",
+    "evaluation": "Assessment Setup",
+    "notice": "Notices",
+    "noticeUnder": "Subcontractor Notices",
+    "noticeEngineer": "Technician Notices",
+    "reference": "Resources",
+    "voc": "VOC",
+    "manager": "Administration",
+    "managerInfo": "Administrators",
+    "managerHistory": "Access Log",
+    "collapse": "Collapse menu",
+    "expand": "Expand menu",
+    "openMenu": "Open menu"
+  },
+  "context": {
+    "breakingNews": "Latest news",
+    "orderer": "Client",
+    "site": "Select site",
+    "primeContractor": "Prime contractor",
+    "slogan": "Worksite safety slogan",
+    "line": "Line",
+    "allLines": "All lines",
+    "quarter": "Quarter",
+    "today": "Today",
+    "allSites": "All Sites",
+    "weatherFeels": "Feels like {{feels}}°",
+    "noSites": "No sites yet"
+  },
+  "dashboard": {
+    "attendance": {
+      "workerTitle": "Total workforce attendance",
+      "managerTitle": "Manager attendance",
+      "engineerTitle": "Technician attendance",
+      "monthly": "Monthly",
+      "series": {
+        "worker": "Workers",
+        "manager": "Managers",
+        "engineer": "Technicians"
+      },
+      "todayTotal": "Today's Attendance"
+    },
+    "machine": {
+      "title": "Machinery deployed",
+      "byContractor": "Machinery by subcontractor",
+      "targetVsCurrent": "Target {{target}} / current {{current}} ({{rate}}%)"
+    },
+    "risk": {
+      "title": "Worksite risk alert status",
+      "noAccidentDays": "Accident-free days",
+      "daysLeft": "{{n}} days to target",
+      "incident": "Incidents",
+      "incidentHigh": "High risk",
+      "incidentNormal": "Standard",
+      "incidentDaily": "Minor",
+      "regulation": "Regulatory violations",
+      "grade1": "Grade 1",
+      "grade2": "Grade 2",
+      "grade3": "Grade 3",
+      "other": "Other violations",
+      "guidance": "Guidance",
+      "recommendation": "Recommendation",
+      "etc": "Other",
+      "quarterSummary": "Last 3 quarters",
+      "scoreLabel": "Risk score",
+      "meritSum": "Merit total",
+      "demeritSum": "Demerit total"
+    },
+    "rank": {
+      "meritTitle": "Subcontractor merit ranking",
+      "meritSub": "(Index of subcontractor performance grades)",
+      "demeritTitle": "Subcontractor demerit ranking",
+      "demeritSub": "(Index of subcontractor non-conformity grades)",
+      "totalTitle": "Subcontractor overall ranking",
+      "totalSub": "(Merit and demerit points combined)",
+      "title": "Rank"
+    },
+    "documents": {
+      "title": "Subcontractor document status",
+      "missing": "Not submitted",
+      "review": "In review",
+      "done": "Complete",
+      "clickHint": "Select a status to see the matching technicians",
+      "action": "Documents — Action Needed"
+    },
+    "notice": {
+      "title": "Notices & alerts"
+    },
+    "health": {
+      "title": "Health examination status",
+      "focus": "Under close monitoring",
+      "cardioHigh": "Cardio/cerebrovascular high risk",
+      "findings": "Abnormal findings"
+    },
+    "committee": {
+      "title": "Occupational Safety and Health Committee",
+      "sub": "(by quarter)",
+      "convene": "Convened",
+      "attendanceRate": "Member attendance (%)",
+      "resolve": "Deliberated",
+      "resolutions": "Resolutions passed",
+      "notify": "Communicated",
+      "processed": "Items processed",
+      "implementationRate": "Implementation rate (%)",
+      "processedTooMany": "Items processed exceeds resolutions passed in {{quarter}}.",
+      "rateTooHigh": "Member attendance cannot exceed 100%.",
+      "held": "Held",
+      "heldYes": "Held",
+      "heldNo": "Not held"
+    },
+    "monthly": {
+      "meritTitle": "Monthly safety performance — merits",
+      "demeritTitle": "Monthly safety performance — non-conformities",
+      "sub": "(Index of merit points from safety activities and non-conformities)"
+    },
+    "chart": {
+      "table": "View as table",
+      "chart": "View as chart"
+    },
+    "managerByPosition": "Manager attendance by position",
+    "engineerByPosition": "Technician attendance by position",
+    "machineRadar": "Machinery by type",
+    "riskGauge": "Site risk level",
+    "scopeNote": "{{site}} · {{quarter}}",
+    "kpi": {
+      "ofTarget": "Target {{target}}"
+    },
+    "breakdown": {
+      "title": "Demerit breakdown",
+      "byCareer": "By experience",
+      "byTenure": "By tenure",
+      "byAge": "By age",
+      "byPosition": "By position",
+      "byWeekday": "By weekday",
+      "byTime": "By time of day",
+      "total": "Total demerits",
+      "monthlyAvg": "Monthly average",
+      "avgPerMonth": "{{n}}/mo",
+      "pickSub": "Select a subcontractor to see the demerit breakdown.",
+      "cases": "{{n}} cases"
+    },
+    "dupont": {
+      "title": "Safety culture grade",
+      "current": "Current",
+      "sub": "Safety maturity (Bradley Curve)"
+    },
+    "gradeRank": {
+      "title": "Grade ranking",
+      "sub": "Among subcontractor technicians (this quarter)",
+      "trend": "Grade trend (quarterly)",
+      "rankOf": "#{{rank}} of {{total}}",
+      "noData": "No data"
+    },
+    "gradeBand": {
+      "cd": "C+–D",
+      "b": "B+–B-",
+      "sa": "S–A"
+    },
+    "pickSite": "Select a site above to see aggregates.",
+    "byDuty": {
+      "title": "By duty"
+    }
+  },
+  "field": {
+    "title": "Sites",
+    "columns": {
+      "code": "Site code",
+      "name": "Site name",
+      "startDate": "Start date",
+      "endDate": "End date",
+      "orderer": "Client",
+      "contractor": "Contractor"
+    },
+    "form": {
+      "guide": "Define the site's basic details plus the assessment tables and required documents it will use.",
+      "aboveContractor": "Prime contractor",
+      "overview": "Site overview",
+      "content": "Site details",
+      "image": "Site image",
+      "diagnosisTitle": "Assessment tables",
+      "diagnosisDesc": "The tables this site's assessments will draw from — classifications, items and points all follow your choice here.",
+      "diagnosisPlus": "Merit table",
+      "diagnosisMinus": "Demerit table",
+      "docsTitle": "Required documents by job duty",
+      "docsDesc": "Different duties require different documents. Once a document expires, the technician's status becomes ‘Action required’ and site access is restricted.",
+      "docsEmpty": "No required documents defined yet. Use ‘Add row’ to define them.",
+      "docName": "Document",
+      "docType": "Validity",
+      "docJobType": "Applies to duty",
+      "docIncomplete": "Please set the document name, validity and duty for every required document.",
+      "lineTitle": "Lines",
+      "docTitle": "Required documents by duty",
+      "required": "Code, name and start date are required.",
+      "codeDuplicated": "This site code is already in use.",
+      "validationFailed": "Please check your input.",
+      "noAbove": "No prime contractors yet. Register one first.",
+      "noEval": "No assessment tables yet. Create one under Assessment first.",
+      "noSites": "No sites yet."
+    }
+  },
+  "contractor": {
+    "aboveTitle": "Prime Contractors",
+    "underTitle": "Subcontractors",
+    "columns": {
+      "name": "Company",
+      "businessNo": "Business reg. no.",
+      "manager": "Contact person",
+      "phone": "Phone",
+      "loginId": "User ID"
+    },
+    "form": {
+      "basic": "Basic information",
+      "loginId": "User ID",
+      "businessNo": "Business reg. no.",
+      "name": "Company name",
+      "manager": "Contact person",
+      "phone": "Phone",
+      "email": "Email",
+      "address": "Address",
+      "license": "Business licence",
+      "slogan": "Slogan",
+      "noAccidentTarget": "Accident-free days target",
+      "incidentTarget": "Incident target",
+      "regulationTarget": "Regulatory target",
+      "guide": "Register the company's details and safety targets.",
+      "noPasswordNote": "You only set the user ID — the system issues an initial password and sends it to the contact person.",
+      "idLocked": "The user ID cannot be changed after registration.",
+      "representative": "Representative",
+      "process": "Work scope",
+      "targetTitle": "Safety targets",
+      "targetDesc": "Dashboard progress against target is calculated from these values.",
+      "etcTarget": "Other target",
+      "subsTitle": "Linked subcontractors",
+      "subsDesc": "Subcontractors working under this prime contractor, and their work scope.",
+      "subsEmpty": "No subcontractors linked yet.",
+      "subRequired": "Please select a subcontractor.",
+      "subDuplicated": "That subcontractor is already added.",
+      "required": "Business number and company name are required.",
+      "businessNoDuplicated": "This business number is already registered.",
+      "sitesTitle": "Site participation",
+      "sitesDesc": "Select the sites this company works on. It appears in those sites’ lists and aggregates.",
+      "noSites": "No sites yet. Register a site first."
+    }
+  },
+  "engineer": {
+    "title": "Technicians",
+    "columns": {
+      "duty": "Job duty",
+      "position": "Position",
+      "affiliation": "Employer",
+      "name": "Name",
+      "birthDate": "Date of birth",
+      "phone": "Phone",
+      "lastSite": "Most recent site",
+      "status": "Employment status",
+      "grade": "Assessment grade",
+      "documents": "Documents"
+    },
+    "form": {
+      "guide": "Administrators manage technician details and site assignment.",
+      "nameEn": "Name in English",
+      "gender": "Gender",
+      "male": "Male",
+      "female": "Female",
+      "bloodType": "Blood type",
+      "photo": "Profile photo",
+      "photoHint": "Used to verify identity at worksite entry.",
+      "visa": "Visa status",
+      "visaRequired": "A visa status is required for foreign nationals.",
+      "dutyHint": "Required documents depend on the job duty.",
+      "affiliationTitle": "Employer & duty",
+      "assignTitle": "Site assignment",
+      "assignDesc": "The site and period this technician is assigned to.",
+      "workStatus": "Employment status",
+      "startDate": "Assignment start",
+      "endDate": "Assignment end",
+      "statusTitle": "Interview · Health · Documents",
+      "interviewStatus": "Interview status",
+      "healthStatus": "Health status",
+      "docStatusReadonly": "Determined automatically from the site's required documents and submission history.",
+      "required": "Name and job duty are required."
+    },
+    "detail": {
+      "bloodType": "Blood type",
+      "hireDate": "Hire date",
+      "careerSemi": "Experience (semiconductor)",
+      "careerGeneral": "Experience (general)",
+      "lastExam": "Last examination"
+    },
+    "doc": {
+      "safetyEduCert": "Safety & Health Training Certificate",
+      "specialHealthCheck": "Special Health Examination Result",
+      "basicSafetyEduCert": "Basic Safety & Health Training Certificate",
+      "noExpiry": "No expiry"
+    }
+  },
+  "attendance": {
+    "title": "Attendance",
+    "columns": {
+      "type": "Category",
+      "foreigner": "Foreign nationals",
+      "elderly": "Older workers",
+      "male": "Male",
+      "female": "Female",
+      "other": "Other",
+      "new": "New",
+      "total": "Total"
+    },
+    "form": {
+      "guide": "Register a day's attendance headcount by category.",
+      "workDate": "Work date",
+      "countsTitle": "Headcount by category",
+      "countsDesc": "Total is calculated as male + female + other.",
+      "required": "Enter the site and work date."
+    }
+  },
+  "diagnostic": {
+    "title": "Assessments",
+    "deducted": "Demerits",
+    "increase": "Merits",
+    "columns": {
+      "type": "Category",
+      "site": "Site",
+      "company": "Company",
+      "engineer": "Technician",
+      "idNo": "DOB / Business no.",
+      "merit": "Merit",
+      "demerit": "Demerit",
+      "approval": "Approval",
+      "detectedAt": "Date identified"
+    },
+    "approval": {
+      "pending": "Pending",
+      "approved": "Approved",
+      "rejected": "Rejected"
+    },
+    "form": {
+      "basic": "Basic information",
+      "above": "Prime contractor",
+      "site": "Site",
+      "line": "Line",
+      "type": "Category",
+      "detectedAt": "Date identified",
+      "target": "Company / name",
+      "idNo": "DOB / Business reg. no.",
+      "category": "Classification",
+      "item": "Item",
+      "count": "Cases",
+      "totalScore": "Total score",
+      "guide": "Work through the steps in order — the total score is calculated for you.",
+      "stepSite": "Target site",
+      "stepType": "Assessment type",
+      "stepItem": "Item & points",
+      "stepTarget": "Assessment subject",
+      "stepDetail": "Finding details",
+      "autoCalc": "Calculated as item points × number of cases",
+      "subcontractor": "Subcontractor",
+      "searchEngineer": "Search by name or date of birth",
+      "place": "Location",
+      "note": "Notes",
+      "pickAboveFirst": "Select a prime contractor first.",
+      "pickTypeFirst": "Select an assessment type first.",
+      "pickSubFirst": "Select a subcontractor first.",
+      "incomplete": "Please complete all required fields.",
+      "loadSiteFailed": "Could not load the site list.",
+      "loadClassFailed": "Could not load classifications.",
+      "loadItemFailed": "Could not load items.",
+      "noEvaluationAssigned": "No assessment table is assigned to this site. Assign a merit/demerit table in Site setup first.",
+      "itemNotAssigned": "This item is not from the table assigned to this site.",
+      "engineerRequired": "Individual assessments require a target engineer.",
+      "contractorRequired": "Company assessments require a target subcontractor."
+    },
+    "view": {
+      "summary": "Assessment details",
+      "pointPerCase": "Points × cases",
+      "registeredBy": "Registered by",
+      "rejectTitle": "Reject",
+      "rejectDesc": "The reason is sent to the subject of this assessment.",
+      "rejectConfirm": "Confirm rejection",
+      "reasonRequired": "Please enter a rejection reason.",
+      "approve": "Approve",
+      "confirm": "Confirm",
+      "historyTitle": "Approval history",
+      "alreadyDecided": "Approved or confirmed records cannot be edited or deleted. Reject it first to reverse.",
+      "invalidTransition": "That action is not allowed from the current status."
+    }
+  },
+  "evaluation": {
+    "title": "Assessment Setup",
+    "columns": {
+      "name": "Assessment name",
+      "itemCount": "Items"
+    },
+    "form": {
+      "info": "Details",
+      "name": "Assessment name",
+      "questionCount": "Questions",
+      "category": "Classification",
+      "detailGuide": "{{filled}} of {{total}} items defined. These classifications, items and points drive assessment entry.",
+      "itemsTitle": "Assessment items",
+      "itemsDesc": "Each row saves independently. Points use decimals in steps of 0.1.",
+      "class": "Classification",
+      "content": "Item",
+      "detail": "Details",
+      "pointType": "Type",
+      "point": "Points",
+      "rowIncomplete": "Please fill in classification, item and points.",
+      "insertGuide": "Create the name and item count first — items and points are filled in on the detail screen after saving.",
+      "countHint": "Blank rows are created to match the item count.",
+      "required": "Enter the assessment name and item count.",
+      "countRange": "Item count must be between 1 and 200.",
+      "pointTypeLocked": "Can't be changed after the table is created",
+      "classInUse": "A classification in use by an assessment cannot be removed."
+    }
+  },
+  "notice": {
+    "underTitle": "Subcontractor Notices",
+    "engineerTitle": "Technician Notices",
+    "columns": {
+      "subject": "Subject",
+      "writtenAt": "Posted"
+    },
+    "form": {
+      "info": "Details",
+      "writtenAt": "Posted",
+      "pinned": "Pin to top",
+      "subject": "Subject",
+      "content": "Content",
+      "link": "Link",
+      "attachment": "Attachment",
+      "required": "Enter a subject and content."
+    },
+    "detail": {
+      "bodyPlaceholder": "Body text will appear once the backend is connected."
+    }
+  },
+  "reference": {
+    "title": "Resources",
+    "columns": {
+      "site": "Site",
+      "line": "Line",
+      "subject": "Subject",
+      "writtenAt": "Posted"
+    }
+  },
+  "voc": {
+    "title": "VOC",
+    "columns": {
+      "status": "Status",
+      "category": "Category",
+      "subject": "Subject",
+      "writer": "Submitted by",
+      "affiliation": "Employer"
+    },
+    "status": {
+      "received": "Received",
+      "processing": "In progress",
+      "done": "Resolved",
+      "rejected": "Rejected"
+    },
+    "view": {
+      "comments": "Conversation",
+      "commentPlaceholder": "Write a reply",
+      "send": "Post",
+      "statusWithReply": "The status change is saved together with your reply.",
+      "noComments": "No replies yet."
+    }
+  },
+  "manager": {
+    "title": "Administrators",
+    "historyTitle": "Access Log",
+    "columns": {
+      "loginId": "User ID",
+      "name": "Name",
+      "ip": "IP address",
+      "email": "Email"
+    },
+    "form": {
+      "personal": "Personal details",
+      "role": "Permission level",
+      "loginId": "User ID",
+      "name": "Name",
+      "email": "Email",
+      "password": "Initial password",
+      "required": "Enter an email and initial password.",
+      "emailDuplicated": "This email is already registered.",
+      "roleDenied": "You cannot assign this role.",
+      "ownerLocked": "The org admin cannot be changed here."
+    },
+    "historyNote": "Login history is not recorded yet."
+  },
+  "grade": {
+    "level": {
+      "interdependent": "Interdependent",
+      "independent": "Independent",
+      "dependent": "Dependent",
+      "reactive": "Reactive",
+      "unsafe": "Unsafe"
+    }
+  },
+  "alertLevel": {
+    "normal": "Safe",
+    "caution": "Caution",
+    "warning": "Warning",
+    "alert": "Alert",
+    "critical": "Critical"
+  },
+  "month": {
+    "1": "Jan",
+    "2": "Feb",
+    "3": "Mar",
+    "4": "Apr",
+    "5": "May",
+    "6": "Jun",
+    "7": "Jul",
+    "8": "Aug",
+    "9": "Sep",
+    "10": "Oct",
+    "11": "Nov",
+    "12": "Dec"
+  },
+  "quarter": {
+    "1": "Q1",
+    "2": "Q2",
+    "3": "Q3",
+    "4": "Q4"
+  },
+  "error": {
+    "network": "Please check your network connection.",
+    "unknown": "Something went wrong.",
+    "sessionExpired": "Your session has expired. Please log in again."
+  },
+  "code": {
+    "nationality": {
+      "domestic": "Korean national",
+      "foreign": "Foreign national"
+    },
+    "position": {
+      "leader": "Team leader",
+      "skilled": "Skilled worker",
+      "semiSkilled": "Semi-skilled worker",
+      "helper": "Helper",
+      "etc": "Other"
+    },
+    "duty": {
+      "manage": "Supervision",
+      "workCommander": "Work commander",
+      "attendant": "Attendant",
+      "signaler": "Signaler",
+      "guide": "Traffic guide",
+      "controller": "Access controller",
+      "fireWatch": "Fire watch",
+      "hazardousGasA": "Class-A hazardous gas/chemical work",
+      "confinedSpace": "Confined space entrant",
+      "etc": "Other"
+    },
+    "docStatus": {
+      "action": "Action required",
+      "renewal": "Renewal due",
+      "normal": "Valid"
+    },
+    "evlStatus": {
+      "indPlus": "Individual merit",
+      "indMinus": "Individual demerit",
+      "comPlus": "Company merit",
+      "comMinus": "Company demerit"
+    },
+    "approval": {
+      "confirmed": "Confirmed",
+      "pending": "Awaiting approval",
+      "approved": "Approved",
+      "rejected": "Rejected"
+    },
+    "vocStatus": {
+      "new": "New",
+      "received": "Received",
+      "closed": "Closed",
+      "canceled": "Canceled"
+    },
+    "vocCategory": {
+      "systemError": "System error",
+      "improvement": "Improvement",
+      "inquiry": "Inquiry",
+      "etc": "Other"
+    },
+    "searchField": {
+      "all": "All",
+      "visa": "Visa status",
+      "birthDate": "Date of birth",
+      "phone": "Phone",
+      "nameKo": "Name (KO)",
+      "nameEn": "Name (EN)"
+    },
+    "managerRole": {
+      "super": "Super admin",
+      "normal": "Administrator",
+      "readonly": "Read only"
+    },
+    "visa": {
+      "e9": "E-9 (Non-professional)",
+      "e74": "E-7-4 (Skilled worker)",
+      "h2": "H-2 (Working visit)"
+    },
+    "docType": {
+      "original": "Certified copy",
+      "m1": "Within 1 month",
+      "m3": "Within 3 months",
+      "m6": "Within 6 months",
+      "m12": "Within 12 months",
+      "m18": "Within 18 months",
+      "m24": "Within 24 months",
+      "m36": "Within 36 months"
+    },
+    "evlClass": {
+      "handRaise": "Hand-raise report",
+      "stopWork": "Stop-work authority used",
+      "riskAssessment": "Risk assessment participation",
+      "emergencyDrill": "Emergency drill participation",
+      "award": "Award / recognition",
+      "improveSelf": "Improvement (in-house)",
+      "improveSpecial": "Improvement (special)"
+    },
+    "workStatus": {
+      "active": "Employed",
+      "leave": "On leave",
+      "retired": "Left"
+    },
+    "riskLevel": {
+      "good": "Good",
+      "caution": "Caution",
+      "alert": "Alert",
+      "danger": "Danger",
+      "severe": "Severe"
+    },
+    "deptClass": {
+      "siteChief": "Site Chief",
+      "safety": "Safety",
+      "construction": "Construction",
+      "designSettlement": "Design·Settlement",
+      "quality": "Quality",
+      "etc": "Other"
+    },
+    "bloodType": {
+      "a": "Type A",
+      "b": "Type B",
+      "o": "Type O",
+      "ab": "Type AB"
+    },
+    "careerBucket": {
+      "lt1": "< 1 yr",
+      "1to3": "1–3 yrs",
+      "3to10": "3–10 yrs",
+      "10to15": "10–15 yrs",
+      "gte15": "15+ yrs"
+    },
+    "tenureBucket": {
+      "lt3m": "< 3 mo",
+      "lt6m": "< 6 mo",
+      "lt1y": "< 1 yr",
+      "gte1y": "1+ yr"
+    },
+    "ageBucket": {
+      "20s": "20s",
+      "30s": "30s",
+      "40s": "40s",
+      "50s": "50s",
+      "60plus": "60+"
+    },
+    "weekday": {
+      "mon": "Mon",
+      "tue": "Tue",
+      "wed": "Wed",
+      "thu": "Thu",
+      "fri": "Fri",
+      "sat": "Sat",
+      "sun": "Sun"
+    },
+    "role": {
+      "owner": "Org admin",
+      "admin": "Safety admin",
+      "member": "Site manager"
+    }
+  },
+  "filter": {
+    "nationality": "Nationality",
+    "position": "Position",
+    "duty": "Job duty",
+    "site": "Site",
+    "line": "Line",
+    "subcontractor": "Subcontractor",
+    "docStatus": "Documents",
+    "approval": "Approval",
+    "status": "Status",
+    "category": "Category",
+    "searchTarget": "Search in",
+    "allOf": "All {{label}}"
+  },
+  "form": {
+    "basic": "Basic information",
+    "required": "Required",
+    "optional": "Optional",
+    "addressSearch": "Find address",
+    "detailAddress": "Address line 2",
+    "emailDirect": "Enter manually",
+    "fileSelect": "Choose file",
+    "fileChosen": "{{name}} selected",
+    "removeFile": "Remove file",
+    "addRow": "Add row",
+    "deleteRow": "Delete",
+    "saveRow": "Save",
+    "editRow": "Edit",
+    "confirmDelete": "Delete this? It cannot be undone."
+  },
+  "machine": {
+    "title": "Machinery",
+    "columns": {
+      "type": "Type",
+      "model": "Model / spec",
+      "plateNo": "Unit no.",
+      "driver": "Operator",
+      "startDate": "Deployed",
+      "inspectionDue": "Inspection due"
+    },
+    "type": {
+      "aerial": "Aerial work platform",
+      "forklift": "Forklift",
+      "crane": "Crane",
+      "excavator": "Excavator",
+      "etc": "Other"
+    },
+    "status": {
+      "operating": "In service",
+      "standby": "Standby",
+      "repair": "Under repair",
+      "released": "Released"
+    },
+    "inspectionSoon": "due soon",
+    "form": {
+      "estimateNote": "⚠️ Inferred layout — the original screen is subcontractor-only and could not be captured, so this is reverse-engineered from the dashboard.",
+      "inspectionTitle": "Statutory inspection",
+      "inspectionDesc": "Units due within 30 days are flagged in the list; expired units should be barred from the site.",
+      "required": "Enter site, type and model."
+    }
+  },
+  "unit": {
+    "years": "{{n}} yrs"
+  },
+  "login": {
+    "title": "Administrator sign in",
+    "subtitle": "Enter your email and password to sign in.",
+    "email": "Email",
+    "emailPlaceholder": "name@company.com",
+    "password": "Password",
+    "passwordPlaceholder": "Password",
+    "saveId": "Remember email",
+    "submit": "Sign in",
+    "footer": "© GUARDIAN Fieldmaster",
+    "error": {
+      "empty": "Please enter both email and password.",
+      "invalid": "Email or password is incorrect.",
+      "network": "Cannot reach the server. Please try again shortly.",
+      "tooMany": "Too many attempts. Please try again later.",
+      "unknown": "Sign in failed. Please try again."
+    }
+  }
+}

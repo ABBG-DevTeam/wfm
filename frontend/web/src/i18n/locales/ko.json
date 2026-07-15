@@ -1,0 +1,852 @@
+{
+  "brand": {
+    "name": "WFM 안전관리",
+    "console": "안전관리 콘솔"
+  },
+  "common": {
+    "save": "저장",
+    "cancel": "취소",
+    "confirm": "확인",
+    "close": "닫기",
+    "search": "검색",
+    "select": "선택",
+    "edit": "수정",
+    "delete": "삭제",
+    "add": "추가",
+    "register": "등록하기",
+    "detail": "상세",
+    "more": "더보기",
+    "logout": "로그아웃",
+    "loading": "불러오는 중…",
+    "noData": "데이터가 없습니다.",
+    "excelDownload": "엑셀다운로드",
+    "download": "다운로드",
+    "keyword": "검색어",
+    "total": "합계",
+    "target": "목표",
+    "current": "현재",
+    "achievement": "달성률",
+    "under": "미만",
+    "unit": "단위",
+    "vsPrevMonth": "전월 대비",
+    "vsPrevQuarter": "전분기 대비",
+    "all": "전체",
+    "no": "No",
+    "createdAt": "등록일",
+    "updatedAt": "수정일",
+    "count": "건수",
+    "score": "점수",
+    "rank": "순위",
+    "listTotal": "전체 {{total}}건 ({{page}}/{{pages}} 페이지)",
+    "perPage": "{{n}}개씩",
+    "unitOf": {
+      "case": "건",
+      "point": "점",
+      "day": "일",
+      "person": "명",
+      "company": "개사",
+      "machine": "대",
+      "percent": "%",
+      "unit": "대"
+    },
+    "themeToggle": "테마 전환",
+    "pagination": "페이지 이동",
+    "prevPage": "이전 페이지",
+    "nextPage": "다음 페이지",
+    "saved": "저장했습니다.",
+    "noDataHint": "아직 등록된 내용이 없습니다. 먼저 등록해 주세요.",
+    "noDataSearchHint": "검색 조건에 맞는 결과가 없습니다. 검색어나 필터를 바꿔 보세요.",
+    "retry": "다시 시도",
+    "errorNetwork": "서버에 연결할 수 없습니다",
+    "errorLoad": "목록을 불러오지 못했습니다",
+    "errorRetryHint": "잠시 후 다시 시도해 주세요.",
+    "deleted": "삭제되었습니다.",
+    "deactivated": "비활성화되었습니다(참조 이력 있음).",
+    "errorDelete": "삭제에 실패했습니다.",
+    "notFoundTitle": "존재하지 않는 항목입니다",
+    "notFoundHint": "이미 삭제되었거나 잘못된 주소입니다.",
+    "backToList": "목록으로",
+    "errorSave": "저장에 실패했습니다."
+  },
+  "language": {
+    "label": "언어",
+    "switchTo": "{{lang}}(으)로 전환"
+  },
+  "nav": {
+    "field": "현장정보",
+    "dashboard": "대시보드",
+    "dashboardAbove": "원도급사",
+    "dashboardUnder": "하수급사",
+    "dashboardEngineer": "기술인",
+    "above": "원도급사",
+    "aboveAttendance": "출역현황",
+    "aboveMachine": "건설기계",
+    "under": "하수급사",
+    "engineer": "기술인",
+    "diagnostic": "진단관리",
+    "diagnosticDeducted": "감점",
+    "diagnosticIncrease": "가점",
+    "evaluation": "평가관리",
+    "notice": "공지사항",
+    "noticeUnder": "하수급사 공지",
+    "noticeEngineer": "기술인 공지",
+    "reference": "자료실",
+    "voc": "VOC 관리",
+    "manager": "관리자",
+    "managerInfo": "관리자 정보",
+    "managerHistory": "관리자 접속이력",
+    "collapse": "메뉴 접기",
+    "expand": "메뉴 펼치기",
+    "openMenu": "메뉴 열기"
+  },
+  "context": {
+    "breakingNews": "실시간 소식",
+    "orderer": "발주처",
+    "site": "현장 선택",
+    "primeContractor": "원도급사",
+    "slogan": "현장 안전 슬로건",
+    "line": "라인",
+    "allLines": "전체 라인",
+    "quarter": "분기",
+    "today": "오늘",
+    "allSites": "전체 현장",
+    "weatherFeels": "체감 {{feels}}°",
+    "noSites": "등록된 현장 없음"
+  },
+  "dashboard": {
+    "attendance": {
+      "workerTitle": "총 근로자 출역현황",
+      "managerTitle": "관리자 출역 현황",
+      "engineerTitle": "기술인 출역 현황",
+      "monthly": "월별현황",
+      "series": {
+        "worker": "총 근로자",
+        "manager": "관리자",
+        "engineer": "기술인"
+      },
+      "todayTotal": "오늘 총 출역"
+    },
+    "machine": {
+      "title": "건설기계 투입 현황",
+      "byContractor": "하수급사 별 총 투입 장비",
+      "targetVsCurrent": "목표 {{target}}대 / 현재 {{current}}대 ({{rate}}%)"
+    },
+    "risk": {
+      "title": "우리 현장 사고 위험 경보 현황",
+      "noAccidentDays": "무재해 일 수",
+      "daysLeft": "목표까지 {{n}}일 남음",
+      "incident": "사건/사고 현황",
+      "incidentHigh": "고위험",
+      "incidentNormal": "일반",
+      "incidentDaily": "생활",
+      "regulation": "법규/규정 수칙 위반 현황",
+      "grade1": "1급",
+      "grade2": "2급",
+      "grade3": "3급",
+      "other": "기타 수칙 위반 현황",
+      "guidance": "계도",
+      "recommendation": "권고",
+      "etc": "기타",
+      "quarterSummary": "지난 3분기 요약",
+      "scoreLabel": "위험점수",
+      "meritSum": "가점 합",
+      "demeritSum": "감점 합"
+    },
+    "rank": {
+      "meritTitle": "실시간 하수급사 가점 집계 순위 현황",
+      "meritSub": "(하수급사별 우수 등급 환산 집계 순위 Index)",
+      "demeritTitle": "실시간 하수급사 감점 집계 순위 현황",
+      "demeritSub": "(하수급사별 불합리 등급 환산 집계 순위 Index)",
+      "totalTitle": "실시간 하수급사 총점 순위",
+      "totalSub": "(가점·감점 합산 총점 기준)",
+      "title": "순위"
+    },
+    "documents": {
+      "title": "하수급사 제출서류 현황",
+      "missing": "미제출",
+      "review": "검토중",
+      "done": "완료",
+      "clickHint": "상태를 누르면 해당 기술인 명단으로 이동합니다",
+      "action": "서류 조치필요"
+    },
+    "notice": {
+      "title": "실시간 공지/알림 사항"
+    },
+    "health": {
+      "title": "보건(건강검진)관리 현황",
+      "focus": "집중 관리 인원",
+      "cardioHigh": "뇌심고위험자",
+      "findings": "유소견자"
+    },
+    "committee": {
+      "title": "산업안전보건위원회 개최",
+      "sub": "(분기별 현황)",
+      "convene": "소집/개최",
+      "attendanceRate": "위원참석률 (%)",
+      "resolve": "심의/의결",
+      "resolutions": "의결건수 (건)",
+      "notify": "결과/주지",
+      "processed": "처리 건 수 (건)",
+      "implementationRate": "이행률 (%)",
+      "processedTooMany": "{{quarter}}의 처리 건수가 의결 건수보다 많습니다.",
+      "rateTooHigh": "위원참석률은 100%를 넘을 수 없습니다.",
+      "held": "개최",
+      "heldYes": "개최",
+      "heldNo": "미개최"
+    },
+    "monthly": {
+      "meritTitle": "월간 안전활동 우수활동 집계 현황",
+      "demeritTitle": "월간 안전활동 불합리 집계 현황",
+      "sub": "(안전우수활동 가점 집계 / 불합리 가점 집계 Index)"
+    },
+    "chart": {
+      "table": "표로 보기",
+      "chart": "차트로 보기"
+    },
+    "managerByPosition": "관리자 출역 (직위별)",
+    "engineerByPosition": "기술인 출역 (직위별)",
+    "machineRadar": "장비 종류별 투입",
+    "riskGauge": "현장 위험 등급",
+    "scopeNote": "{{site}} · {{quarter}} 기준",
+    "kpi": {
+      "ofTarget": "목표 {{target}}"
+    },
+    "breakdown": {
+      "title": "감점 상세 분석",
+      "byCareer": "경력별 감점",
+      "byTenure": "근속기간별 감점",
+      "byAge": "연령별 감점",
+      "byPosition": "직위별 감점",
+      "byWeekday": "요일별 감점",
+      "byTime": "시간대별 감점",
+      "total": "총 감점 건수",
+      "monthlyAvg": "월평균 건수",
+      "avgPerMonth": "월 {{n}}건",
+      "pickSub": "하수급사를 선택하면 감점 상세 분석이 표시됩니다.",
+      "cases": "{{n}}건"
+    },
+    "dupont": {
+      "title": "최종 진단 등급",
+      "current": "현재",
+      "sub": "안전문화 성숙도 (Bradley Curve)"
+    },
+    "gradeRank": {
+      "title": "등급 순위",
+      "sub": "소속사 기술인 중 (현재 분기)",
+      "trend": "등급 추이 (분기)",
+      "rankOf": "{{rank}}등 / {{total}}명",
+      "noData": "데이터 없음"
+    },
+    "gradeBand": {
+      "cd": "C+~D",
+      "b": "B+~B-",
+      "sa": "S~A"
+    },
+    "pickSite": "상단에서 현장을 선택하면 집계가 표시됩니다.",
+    "byDuty": {
+      "title": "직무별 분포"
+    }
+  },
+  "field": {
+    "title": "현장정보",
+    "columns": {
+      "code": "현장코드",
+      "name": "현장명",
+      "startDate": "현장 시작일",
+      "endDate": "현장 종료일",
+      "orderer": "발주처",
+      "contractor": "도급사"
+    },
+    "form": {
+      "guide": "현장 기본정보와 함께 이 현장에서 쓸 진단표·필수서류를 정의합니다.",
+      "aboveContractor": "원도급사",
+      "overview": "현장 개요",
+      "content": "현장 내용",
+      "image": "현장 이미지",
+      "diagnosisTitle": "진단표 배정",
+      "diagnosisDesc": "이 현장의 진단 등록에서 사용할 평가표입니다. 분류·항목·배점이 여기서 고른 표를 따라갑니다.",
+      "diagnosisPlus": "가점표",
+      "diagnosisMinus": "감점표",
+      "docsTitle": "직무별 필수 제출서류",
+      "docsDesc": "직무마다 요구 서류가 다릅니다. 유효기간이 지나면 기술인의 서류상태가 ‘조치필요’로 바뀌어 현장 투입이 제한됩니다.",
+      "docsEmpty": "등록된 필수 서류가 없습니다. ‘행 추가’로 정의해 주세요.",
+      "docName": "서류명",
+      "docType": "유효기간",
+      "docJobType": "적용 직무",
+      "docIncomplete": "필수 서류의 서류명·유효기간·직무를 모두 지정해 주세요.",
+      "lineTitle": "라인",
+      "docTitle": "직무별 필수서류",
+      "required": "현장코드·현장명·시작일은 필수입니다.",
+      "codeDuplicated": "이미 사용 중인 현장코드입니다.",
+      "validationFailed": "입력값을 확인해 주세요.",
+      "noAbove": "등록된 원도급사가 없습니다. 먼저 원도급사를 등록하세요.",
+      "noEval": "등록된 평가표가 없습니다. 먼저 평가관리에서 표를 만드세요.",
+      "noSites": "등록된 현장이 없습니다."
+    }
+  },
+  "contractor": {
+    "aboveTitle": "원도급사",
+    "underTitle": "하수급사",
+    "columns": {
+      "name": "업체명",
+      "businessNo": "사업자등록번호",
+      "manager": "담당자",
+      "phone": "연락처",
+      "loginId": "아이디"
+    },
+    "form": {
+      "basic": "기본정보",
+      "loginId": "아이디",
+      "businessNo": "사업자등록번호",
+      "name": "업체명",
+      "manager": "담당자",
+      "phone": "연락처",
+      "email": "이메일",
+      "address": "주소",
+      "license": "사업자등록증",
+      "slogan": "슬로건",
+      "noAccidentTarget": "무재해 일 수",
+      "incidentTarget": "사건/사고 Target",
+      "regulationTarget": "법률/규정 Target",
+      "guide": "업체 정보와 안전 목표를 등록합니다.",
+      "noPasswordNote": "아이디만 부여하면 초기 비밀번호는 시스템이 발급해 담당자에게 전달합니다.",
+      "idLocked": "아이디는 등록 후 변경할 수 없습니다.",
+      "representative": "대표자",
+      "process": "공정",
+      "targetTitle": "안전 목표",
+      "targetDesc": "대시보드의 목표 대비 달성률이 이 값으로 계산됩니다.",
+      "etcTarget": "기타 Target",
+      "subsTitle": "하수급사 연결",
+      "subsDesc": "이 원도급사 아래에서 일하는 하수급사와 담당 공정을 지정합니다.",
+      "subsEmpty": "연결된 하수급사가 없습니다.",
+      "subRequired": "하수급사를 선택해 주세요.",
+      "subDuplicated": "이미 추가된 하수급사입니다.",
+      "required": "사업자등록번호·업체명은 필수입니다.",
+      "businessNoDuplicated": "이미 등록된 사업자등록번호입니다.",
+      "sitesTitle": "현장 참여",
+      "sitesDesc": "이 업체가 들어가는 현장을 선택합니다. 선택한 현장의 목록·집계에 반영됩니다.",
+      "noSites": "등록된 현장이 없습니다. 먼저 현장을 등록하세요."
+    }
+  },
+  "engineer": {
+    "title": "기술인",
+    "columns": {
+      "duty": "직무",
+      "position": "직위",
+      "affiliation": "소속",
+      "name": "성명",
+      "birthDate": "생년월일",
+      "phone": "연락처",
+      "lastSite": "마지막 현장명",
+      "status": "근무상태",
+      "grade": "최종 진단 등급",
+      "documents": "제출서류"
+    },
+    "form": {
+      "guide": "관리자가 기술인 정보와 현장 배정을 관리합니다.",
+      "nameEn": "영문 성명",
+      "gender": "성별",
+      "male": "남",
+      "female": "여",
+      "bloodType": "혈액형",
+      "photo": "프로필 사진",
+      "photoHint": "현장 출입 확인에 사용됩니다.",
+      "visa": "체류자격",
+      "visaRequired": "외국인은 체류자격을 선택해야 합니다.",
+      "dutyHint": "직무에 따라 필요한 제출서류가 달라집니다.",
+      "affiliationTitle": "소속 · 직무",
+      "assignTitle": "현장 배정",
+      "assignDesc": "이 기술인이 투입되는 현장과 기간입니다.",
+      "workStatus": "근무상태",
+      "startDate": "투입 시작일",
+      "endDate": "투입 종료일",
+      "statusTitle": "면담 · 보건 · 서류",
+      "interviewStatus": "면담 상태",
+      "healthStatus": "보건 상태",
+      "docStatusReadonly": "현장의 필수서류와 제출 이력으로 자동 판정됩니다.",
+      "required": "이름·직무는 필수입니다."
+    },
+    "detail": {
+      "bloodType": "혈액형",
+      "hireDate": "입사일",
+      "careerSemi": "경력 (반도체)",
+      "careerGeneral": "경력 (일반)",
+      "lastExam": "최근 검진일"
+    },
+    "doc": {
+      "safetyEduCert": "안전보건교육 이수증",
+      "specialHealthCheck": "특수건강검진 결과",
+      "basicSafetyEduCert": "기초안전보건교육 이수증",
+      "noExpiry": "만료 없음"
+    }
+  },
+  "attendance": {
+    "title": "출역현황",
+    "columns": {
+      "type": "구분",
+      "foreigner": "외국인",
+      "elderly": "고령자",
+      "male": "남자",
+      "female": "여자",
+      "other": "기타",
+      "new": "신규",
+      "total": "합계"
+    },
+    "form": {
+      "guide": "현장 하루치 출역 인원을 구분별로 등록합니다.",
+      "workDate": "출역일",
+      "countsTitle": "구분별 인원",
+      "countsDesc": "합계는 남자+여자+기타로 자동 계산됩니다.",
+      "required": "현장과 작업일을 입력해 주세요."
+    }
+  },
+  "diagnostic": {
+    "title": "진단관리",
+    "deducted": "감점",
+    "increase": "가점",
+    "columns": {
+      "type": "구분",
+      "site": "현장명",
+      "company": "업체명",
+      "engineer": "기술인",
+      "idNo": "생년월일 / 사업자번호",
+      "merit": "가점",
+      "demerit": "감점",
+      "approval": "승인상태",
+      "detectedAt": "적발일시"
+    },
+    "approval": {
+      "pending": "대기",
+      "approved": "승인",
+      "rejected": "반려"
+    },
+    "form": {
+      "basic": "기본정보",
+      "above": "원도급사",
+      "site": "현장명",
+      "line": "라인",
+      "type": "구분",
+      "detectedAt": "적발일시",
+      "target": "업체명 / 이름",
+      "idNo": "생년월일 / 사업자등록번호",
+      "category": "분류",
+      "item": "항목",
+      "count": "건수",
+      "totalScore": "총 점수",
+      "guide": "단계 순서대로 선택하면 총점이 자동으로 계산됩니다.",
+      "stepSite": "대상 현장",
+      "stepType": "진단 구분",
+      "stepItem": "항목 · 배점",
+      "stepTarget": "진단 대상",
+      "stepDetail": "적발 정보",
+      "autoCalc": "항목 배점 × 건수로 자동 계산됩니다",
+      "subcontractor": "하수급사",
+      "searchEngineer": "성명 또는 생년월일로 검색",
+      "place": "적발장소",
+      "note": "비고",
+      "pickAboveFirst": "원도급사를 먼저 선택해 주세요.",
+      "pickTypeFirst": "진단 구분을 먼저 선택해 주세요.",
+      "pickSubFirst": "하수급사를 먼저 선택해 주세요.",
+      "incomplete": "필수 항목을 모두 입력해 주세요.",
+      "loadSiteFailed": "현장 목록을 불러오는 데 실패했습니다.",
+      "loadClassFailed": "분류 정보를 불러오는 데 실패했습니다.",
+      "loadItemFailed": "항목 정보를 불러오는 데 실패했습니다.",
+      "noEvaluationAssigned": "이 현장에 진단표가 배정되지 않았습니다. 현장정보에서 가점표·감점표를 먼저 배정해 주세요.",
+      "itemNotAssigned": "이 현장에 배정된 진단표의 항목이 아닙니다.",
+      "engineerRequired": "개인 진단은 대상 기술인을 지정해야 합니다.",
+      "contractorRequired": "업체 진단은 대상 하수급사를 지정해야 합니다."
+    },
+    "view": {
+      "summary": "진단 내용",
+      "pointPerCase": "배점 × 건수",
+      "registeredBy": "등록자",
+      "rejectTitle": "반려 처리",
+      "rejectDesc": "반려 사유가 대상자에게 전달됩니다.",
+      "rejectConfirm": "반려 확인",
+      "reasonRequired": "반려 사유를 입력해 주세요.",
+      "approve": "승인",
+      "confirm": "확정",
+      "historyTitle": "승인 이력",
+      "alreadyDecided": "이미 승인·확정된 건은 고치거나 지울 수 없습니다. 되돌리려면 먼저 반려하세요.",
+      "invalidTransition": "현재 상태에서는 할 수 없는 처리입니다."
+    }
+  },
+  "evaluation": {
+    "title": "평가관리",
+    "columns": {
+      "name": "평가명",
+      "itemCount": "항목 개수"
+    },
+    "form": {
+      "info": "등록정보",
+      "name": "진단명",
+      "questionCount": "문항 수",
+      "category": "분류명",
+      "detailGuide": "문항 {{filled}} / {{total}} 등록됨. 진단 등록에서 고르는 분류·항목·배점이 여기서 정의됩니다.",
+      "itemsTitle": "진단 항목",
+      "itemsDesc": "행마다 따로 저장됩니다. 배점은 0.1 단위 소수를 씁니다.",
+      "class": "분류",
+      "content": "내용",
+      "detail": "상세내용",
+      "pointType": "구분",
+      "point": "점수",
+      "rowIncomplete": "분류·내용·점수를 입력해 주세요.",
+      "insertGuide": "진단명과 문항 수를 먼저 만들고, 항목·배점은 저장 후 상세 화면에서 채웁니다.",
+      "countHint": "문항 수만큼 빈 행이 생성됩니다.",
+      "required": "진단명과 문항 수를 입력해 주세요.",
+      "countRange": "문항 수는 1~200 사이여야 합니다.",
+      "pointTypeLocked": "표를 만든 뒤에는 바꿀 수 없습니다",
+      "classInUse": "진단이 사용 중인 분류는 지울 수 없습니다."
+    }
+  },
+  "notice": {
+    "underTitle": "하수급사 공지",
+    "engineerTitle": "기술인 공지",
+    "columns": {
+      "subject": "제목",
+      "writtenAt": "작성일"
+    },
+    "form": {
+      "info": "등록정보",
+      "writtenAt": "작성일",
+      "pinned": "상단설정",
+      "subject": "제목",
+      "content": "내용",
+      "link": "링크",
+      "attachment": "첨부파일",
+      "required": "제목과 내용을 입력해 주세요."
+    },
+    "detail": {
+      "bodyPlaceholder": "본문은 백엔드 연동 후 표시됩니다."
+    }
+  },
+  "reference": {
+    "title": "자료실",
+    "columns": {
+      "site": "현장",
+      "line": "라인",
+      "subject": "제목",
+      "writtenAt": "작성일"
+    }
+  },
+  "voc": {
+    "title": "VOC 관리",
+    "columns": {
+      "status": "상태",
+      "category": "분류",
+      "subject": "제목",
+      "writer": "등록자",
+      "affiliation": "소속"
+    },
+    "status": {
+      "received": "접수",
+      "processing": "처리중",
+      "done": "완료",
+      "rejected": "반려"
+    },
+    "view": {
+      "comments": "응대 내역",
+      "commentPlaceholder": "답변을 입력하세요",
+      "send": "댓글 등록",
+      "statusWithReply": "상태 변경은 답변과 함께 저장됩니다.",
+      "noComments": "아직 답변이 없습니다."
+    }
+  },
+  "manager": {
+    "title": "관리자정보",
+    "historyTitle": "관리자 접속이력",
+    "columns": {
+      "loginId": "아이디",
+      "name": "이름",
+      "ip": "IP",
+      "email": "이메일"
+    },
+    "form": {
+      "personal": "개인정보",
+      "role": "권한등급",
+      "loginId": "아이디",
+      "name": "이름",
+      "email": "이메일",
+      "password": "초기 비밀번호",
+      "required": "이메일과 초기 비밀번호를 입력해 주세요.",
+      "emailDuplicated": "이미 가입된 이메일입니다.",
+      "roleDenied": "이 역할은 부여할 수 없습니다.",
+      "ownerLocked": "조직 관리자는 이 화면에서 바꿀 수 없습니다."
+    },
+    "historyNote": "접속 이력은 아직 기록되지 않습니다."
+  },
+  "grade": {
+    "level": {
+      "interdependent": "상호개입의 안전",
+      "independent": "스스로 지키는 안전",
+      "dependent": "마지못해 지키는 안전",
+      "reactive": "무의식적으로 지키는 안전",
+      "unsafe": "불안전한 상태"
+    }
+  },
+  "alertLevel": {
+    "normal": "안전",
+    "caution": "관심",
+    "warning": "주의",
+    "alert": "경계",
+    "critical": "심각"
+  },
+  "month": {
+    "1": "1월",
+    "2": "2월",
+    "3": "3월",
+    "4": "4월",
+    "5": "5월",
+    "6": "6월",
+    "7": "7월",
+    "8": "8월",
+    "9": "9월",
+    "10": "10월",
+    "11": "11월",
+    "12": "12월"
+  },
+  "quarter": {
+    "1": "1분기",
+    "2": "2분기",
+    "3": "3분기",
+    "4": "4분기"
+  },
+  "error": {
+    "network": "네트워크 연결을 확인해 주세요.",
+    "unknown": "알 수 없는 오류가 발생했습니다.",
+    "sessionExpired": "로그인이 만료됐습니다. 다시 로그인해 주세요."
+  },
+  "code": {
+    "nationality": {
+      "domestic": "내국인",
+      "foreign": "외국인"
+    },
+    "position": {
+      "leader": "팀장",
+      "skilled": "기공",
+      "semiSkilled": "준기공",
+      "helper": "조공",
+      "etc": "기타"
+    },
+    "duty": {
+      "manage": "관리",
+      "workCommander": "작업지휘자",
+      "attendant": "입회자",
+      "signaler": "신호수",
+      "guide": "유도자",
+      "controller": "통제자",
+      "fireWatch": "화기감시자",
+      "hazardousGasA": "가스·케미칼 A급 위험작업 작업자",
+      "confinedSpace": "밀폐공간 작업 참여자",
+      "etc": "기타"
+    },
+    "docStatus": {
+      "action": "조치필요",
+      "renewal": "갱신준비",
+      "normal": "정상"
+    },
+    "evlStatus": {
+      "indPlus": "개인 가점",
+      "indMinus": "개인 감점",
+      "comPlus": "업체 가점",
+      "comMinus": "업체 감점"
+    },
+    "approval": {
+      "confirmed": "확정",
+      "pending": "승인대기",
+      "approved": "승인완료",
+      "rejected": "반려"
+    },
+    "vocStatus": {
+      "new": "신규",
+      "received": "접수",
+      "closed": "종료",
+      "canceled": "취소"
+    },
+    "vocCategory": {
+      "systemError": "시스템오류",
+      "improvement": "개선요청",
+      "inquiry": "문의",
+      "etc": "기타"
+    },
+    "searchField": {
+      "all": "전체",
+      "visa": "체류자격",
+      "birthDate": "생년월일",
+      "phone": "연락처",
+      "nameKo": "국문이름",
+      "nameEn": "영문이름"
+    },
+    "managerRole": {
+      "super": "최고관리자",
+      "normal": "일반관리자",
+      "readonly": "조회전용"
+    },
+    "visa": {
+      "e9": "E-9 (비전문취업)",
+      "e74": "E-7-4 (숙련기능인력)",
+      "h2": "H-2 (방문취업)"
+    },
+    "docType": {
+      "original": "복사원본",
+      "m1": "1개월내",
+      "m3": "3개월내",
+      "m6": "6개월내",
+      "m12": "12개월내",
+      "m18": "18개월내",
+      "m24": "24개월내",
+      "m36": "36개월내"
+    },
+    "evlClass": {
+      "handRaise": "손들기 행사",
+      "stopWork": "작업중지권 행사",
+      "riskAssessment": "위험성평가 참여",
+      "emergencyDrill": "비상대응훈련 참여",
+      "award": "기타(수상 등)",
+      "improveSelf": "기타 개선활동 (자체)",
+      "improveSpecial": "기타 개선활동 (특화)"
+    },
+    "workStatus": {
+      "active": "재직",
+      "leave": "휴직",
+      "retired": "퇴사"
+    },
+    "riskLevel": {
+      "good": "양호",
+      "caution": "주의",
+      "alert": "경계",
+      "danger": "위험",
+      "severe": "고위험"
+    },
+    "deptClass": {
+      "siteChief": "소장",
+      "safety": "안전",
+      "construction": "공사",
+      "designSettlement": "설계·정산",
+      "quality": "품질",
+      "etc": "기타"
+    },
+    "bloodType": {
+      "a": "A형",
+      "b": "B형",
+      "o": "O형",
+      "ab": "AB형"
+    },
+    "careerBucket": {
+      "lt1": "1년 미만",
+      "1to3": "1~3년",
+      "3to10": "3~10년",
+      "10to15": "10~15년",
+      "gte15": "15년 이상"
+    },
+    "tenureBucket": {
+      "lt3m": "3개월 미만",
+      "lt6m": "6개월 미만",
+      "lt1y": "1년 미만",
+      "gte1y": "1년 이상"
+    },
+    "ageBucket": {
+      "20s": "20대",
+      "30s": "30대",
+      "40s": "40대",
+      "50s": "50대",
+      "60plus": "60대 이상"
+    },
+    "weekday": {
+      "mon": "월",
+      "tue": "화",
+      "wed": "수",
+      "thu": "목",
+      "fri": "금",
+      "sat": "토",
+      "sun": "일"
+    },
+    "role": {
+      "owner": "조직 관리자",
+      "admin": "안전 관리자",
+      "member": "현장 담당자"
+    }
+  },
+  "filter": {
+    "nationality": "국적",
+    "position": "직위",
+    "duty": "직무",
+    "site": "현장",
+    "line": "라인",
+    "subcontractor": "하수급사",
+    "docStatus": "서류상태",
+    "approval": "승인상태",
+    "status": "상태",
+    "category": "분류",
+    "searchTarget": "검색대상",
+    "allOf": "{{label}} 전체"
+  },
+  "form": {
+    "basic": "기본정보",
+    "required": "필수",
+    "optional": "선택",
+    "addressSearch": "주소 검색",
+    "detailAddress": "상세주소",
+    "emailDirect": "직접입력",
+    "fileSelect": "파일 선택",
+    "fileChosen": "{{name}} 선택됨",
+    "removeFile": "파일 제거",
+    "addRow": "행 추가",
+    "deleteRow": "삭제",
+    "saveRow": "저장",
+    "editRow": "수정",
+    "confirmDelete": "삭제할까요? 되돌릴 수 없습니다."
+  },
+  "machine": {
+    "title": "건설기계",
+    "columns": {
+      "type": "장비 종류",
+      "model": "장비명 / 규격",
+      "plateNo": "장비번호",
+      "driver": "운전자",
+      "startDate": "투입일",
+      "inspectionDue": "검사 만료일"
+    },
+    "type": {
+      "aerial": "고소작업대",
+      "forklift": "지게차",
+      "crane": "크레인",
+      "excavator": "굴착기",
+      "etc": "기타"
+    },
+    "status": {
+      "operating": "가동",
+      "standby": "대기",
+      "repair": "정비",
+      "released": "반출"
+    },
+    "inspectionSoon": "만료 임박",
+    "form": {
+      "estimateNote": "⚠️ 원본 화면(하수급사 권한)을 확보하지 못해 대시보드에서 역설계한 추정 구성입니다.",
+      "inspectionTitle": "정기검사",
+      "inspectionDesc": "만료일이 30일 내면 목록에 경고로 표시되고, 만료 장비는 현장 투입을 제한해야 합니다.",
+      "required": "현장·종류·모델명을 입력해 주세요."
+    }
+  },
+  "unit": {
+    "years": "{{n}}년"
+  },
+  "login": {
+    "title": "관리자 로그인",
+    "subtitle": "아이디와 비밀번호를 입력하여 로그인해 주세요.",
+    "email": "이메일",
+    "emailPlaceholder": "name@company.com",
+    "password": "비밀번호",
+    "passwordPlaceholder": "비밀번호",
+    "saveId": "아이디 저장",
+    "submit": "로그인",
+    "footer": "© GUARDIAN Fieldmaster",
+    "error": {
+      "empty": "이메일과 비밀번호를 모두 입력해 주세요.",
+      "invalid": "이메일 또는 비밀번호가 올바르지 않습니다.",
+      "network": "서버에 연결할 수 없습니다. 잠시 후 다시 시도해 주세요.",
+      "tooMany": "요청이 너무 많습니다. 잠시 후 다시 시도해 주세요.",
+      "unknown": "로그인에 실패했습니다. 다시 시도해 주세요."
+    }
+  }
+}
