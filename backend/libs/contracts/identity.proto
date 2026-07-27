@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package identity;
+
+// identity 서비스가 다른 서비스에 노출하는 계약(contract).
+// 이 .proto 파일이 "서비스 간 인터페이스의 단일 진실"이다.
+// 내부 구현이 바뀌어도 이 계약은 깨지 않는다.
+service IdentityService {
+  // 사용자 ID로 사용자 정보를 조회한다. (예: core 서비스가 생성자 검증용으로 호출)
+  rpc GetUser (GetUserRequest) returns (UserResponse);
+}
+
+message GetUserRequest {
+  string id = 1;
+}
+
+message UserResponse {
+  string id = 1;
+  string email = 2;
+  string org_id = 3;
+}

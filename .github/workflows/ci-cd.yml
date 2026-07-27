@@ -1,0 +1,51 @@
+name: CI/CD
+
+# PR/푸시 → 테스트(GitHub 클라우드). main 푸시 → 테스트 통과 후 배포(셀프호스티드 러너).
+# 백엔드는 backend/ 디렉터리에 있다 (frontend/는 별도 워크플로로 추가 가능).
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  # ── CI: GitHub 클라우드 러너에서 테스트·빌드 ─────────────────
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npm run build # 세 서비스 모두 컴파일되는지 확인
+
+  # ── CD: 셀프호스티드 러너(서버)에서 빌드·배포 ──────────────
+  # 러너가 서버에서 GitHub으로 outbound 연결 → 인바운드 제한 방화벽 그대로 유지.
+  deploy:
+    needs: test
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: self-hosted
+    defaults:
+      run:
+        working-directory: backend
+    # 비밀값은 서버에 직접 둔 env 파일에서 읽는다 (체크아웃 폴더 밖이라 배포해도 안 지워짐).
+    # 서버에서 한 번 생성 후 직접 수정:  ~/wfm.env  (JWT_SECRET·DB_PASSWORD·CORS_ORIGINS 등)
+    # 경로를 바꾸려면 저장소 Variables의 ENV_FILE 설정.
+    env:
+      ENV_FILE: ${{ vars.ENV_FILE || '~/wfm.env' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: 공유 네트워크 보장
+        run: docker network create wfm-net 2>/dev/null || true
+      - name: DB 기동 (이미 떠 있으면 그대로)
+        run: docker compose --env-file "${ENV_FILE/#\~/$HOME}" -f docker-compose.db.yml up -d
+      - name: 앱 빌드 + 무중단 가깝게 재기동
+        run: docker compose --env-file "${ENV_FILE/#\~/$HOME}" up -d --build
+      - name: 사용 안 하는 이미지 정리
+        run: docker image prune -f

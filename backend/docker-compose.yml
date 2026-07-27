@@ -1,0 +1,141 @@
+# 앱 서비스 + 관측성. DB는 docker-compose.db.yml 로 분리돼 있고, 여기선 "연결만" 한다.
+# name: compose 프로젝트명 → 이미지/컨테이너 이름의 접두어 (폴더명과 무관하게 고정).
+#
+# 선행: 공유 네트워크 + DB가 떠 있어야 함
+#   docker network create wfm-net 2>/dev/null || true
+#   docker compose -f docker-compose.db.yml up -d
+# 실행:
+#   docker compose up --build -d
+name: wfm
+
+services:
+  # --- 게이트웨이: 외부에 노출되는 유일한 진입점 ---
+  gateway:
+    build:
+      context: .
+      args:
+        APP: gateway
+    environment:
+      NODE_ENV: production
+      LOG_LEVEL: info
+      HTTP_PORT: 3000
+      JWT_SECRET: ${JWT_SECRET:-dev-local-secret-not-for-prod-0000}
+      # 다운스트림 주소는 기본값이 compose 서비스명(단일 호스트). 멀티서버/외부 분리 시 env로 덮어쓴다.
+      IDENTITY_HTTP_URL: ${IDENTITY_HTTP_URL:-http://identity:3001}
+      CORE_HTTP_URL: ${CORE_HTTP_URL:-http://core:3002}
+      CORS_ORIGINS: ${CORS_ORIGINS:-}
+      # 리프레시 쿠키. 프론트와 API 도메인이 다르면 SAMESITE=none + SECURE=true여야 갱신이 된다.
+      COOKIE_SECURE: ${COOKIE_SECURE:-}
+      COOKIE_SAMESITE: ${COOKIE_SAMESITE:-lax}
+      COOKIE_DOMAIN: ${COOKIE_DOMAIN:-}
+      API_PREFIX: ${API_PREFIX:-api/v1}
+      SWAGGER_ENABLED: ${SWAGGER_ENABLED:-true} # 운영 공개 서버에서는 false 권장
+      # 전역(복제본 공유) rate limit — 미설정이면 인메모리로 폴백한다.
+      REDIS_HOST: ${REDIS_HOST:-redis}
+      REDIS_PORT: ${REDIS_PORT:-6379}
+    ports:
+      - "${GATEWAY_PORT:-8085}:3000" # 호스트 8085 → 게이트웨이(백엔드 진입점)
+    depends_on:
+      - identity
+      - core
+    restart: unless-stopped
+
+  identity:
+    build:
+      context: .
+      args:
+        APP: identity
+    environment:
+      NODE_ENV: production
+      LOG_LEVEL: info
+      HTTP_PORT: 3001
+      GRPC_URL: 0.0.0.0:50051
+      # DB 호스트는 기본값이 compose 서비스명(identity-db). 별도/관리형 DB면 IDENTITY_DB_HOST로 가리킨다.
+      DATABASE_URL: postgres://${DB_USER:-app}:${DB_PASSWORD:-app}@${IDENTITY_DB_HOST:-identity-db}:5432/identity
+      JWT_SECRET: ${JWT_SECRET:-dev-local-secret-not-for-prod-0000}
+      # 리프레시 세션 저장소. 없으면 인메모리로 폴백하지만 복제본마다 세션이 갈린다 → 운영 필수.
+      REDIS_HOST: ${REDIS_HOST:-redis}
+      REDIS_PORT: ${REDIS_PORT:-6379}
+      ACCESS_TOKEN_TTL: ${ACCESS_TOKEN_TTL:-15m}
+      REFRESH_TOKEN_TTL_SECONDS: ${REFRESH_TOKEN_TTL_SECONDS:-1209600} # 14일
+    expose:
+      - "3001"
+      - "50051"
+    restart: unless-stopped
+
+  # --- 도메인 코어: 안전관리 도메인 전체가 여기에 산다 ---
+  core:
+    build:
+      context: .
+      args:
+        APP: core
+    environment:
+      NODE_ENV: production
+      LOG_LEVEL: info
+      HTTP_PORT: 3002
+      DATABASE_URL: postgres://${DB_USER:-app}:${DB_PASSWORD:-app}@${CORE_DB_HOST:-core-db}:5432/core
+      IDENTITY_GRPC_URL: ${IDENTITY_GRPC_URL:-identity:50051} # 기본 compose 서비스명. 멀티서버면 다른 노드/주소로
+      # 대시보드 집계 캐시 (없으면 매 요청마다 집계 쿼리 9개가 돈다)
+      REDIS_HOST: ${REDIS_HOST:-redis}
+      REDIS_PORT: ${REDIS_PORT:-6379}
+      DASHBOARD_CACHE_TTL: ${DASHBOARD_CACHE_TTL:-60}
+      # 파일 저장소 (S3 호환). 미설정이면 파일 기능만 비활성 — 부팅은 정상.
+      S3_ENDPOINT: ${S3_ENDPOINT:-}
+      S3_REGION: ${S3_REGION:-kr-standard}
+      S3_BUCKET: ${S3_BUCKET:-}
+      S3_TEMP_BUCKET: ${S3_TEMP_BUCKET:-}
+      S3_PREFIX: ${S3_PREFIX:-wfm}
+      S3_ACCESS_KEY_ID: ${S3_ACCESS_KEY_ID:-}
+      S3_SECRET_ACCESS_KEY: ${S3_SECRET_ACCESS_KEY:-}
+      S3_PUBLIC_BASE_URL: ${S3_PUBLIC_BASE_URL:-}
+      S3_FORCE_PATH_STYLE: ${S3_FORCE_PATH_STYLE:-}
+    expose:
+      - "3002"
+    depends_on:
+      - identity
+    restart: unless-stopped
+
+  # --- 중앙 로그 수집 (관측성) ---
+  loki:
+    image: grafana/loki:3.2.0
+    command: -config.file=/etc/loki/local-config.yaml
+    volumes:
+      - ./observability/loki-config.yaml:/etc/loki/local-config.yaml
+      - loki-data:/loki # 로그를 디스크에 영구 보관 (재시작·down 후에도 유지)
+    ports:
+      - "127.0.0.1:${LOKI_PORT:-3100}:3100"
+    restart: unless-stopped
+
+  promtail:
+    image: grafana/promtail:3.2.0
+    command: -config.file=/etc/promtail/config.yaml
+    volumes:
+      - ./observability/promtail-config.yaml:/etc/promtail/config.yaml
+      - /var/run/docker.sock:/var/run/docker.sock # 컨테이너 로그 수집용
+    depends_on:
+      - loki
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:11.3.0
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Admin
+      GF_AUTH_DISABLE_LOGIN_FORM: "true"
+    volumes:
+      - ./observability/grafana-datasources.yaml:/etc/grafana/provisioning/datasources/loki.yaml
+    ports:
+      - "127.0.0.1:${GRAFANA_PORT:-3300}:3000"
+    depends_on:
+      - loki
+    restart: unless-stopped
+
+# 로그 영구 보관용 볼륨 (Loki 데이터). 앱을 down해도 로그는 보존됨.
+volumes:
+  loki-data:
+
+# DB compose와 공유하는 외부 네트워크. 이 네트워크 위에서 DB(identity-db/core-db)에 연결한다.
+networks:
+  default:
+    name: wfm-net
+    external: true

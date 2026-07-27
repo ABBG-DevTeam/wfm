@@ -1,0 +1,74 @@
+# 데이터 저장소 전용 compose (Postgres × 2 + Redis). 앱과 생애주기를 분리한다.
+# (실제 운영에선 DB를 앱과 따로 두는 것과 같은 사고 — 앱은 "연결만" 한다.)
+# 앱을 재배포해도 이 스택은 그대로 떠 있어서 데이터·캐시가 유지된다.
+#
+# 선행: 공유 네트워크가 있어야 함 (한 번만)
+#   docker network create wfm-net 2>/dev/null || true
+# 실행:
+#   docker compose -f docker-compose.db.yml up -d
+# 종료(데이터 보존):   docker compose -f docker-compose.db.yml down
+# 종료(데이터 삭제):   docker compose -f docker-compose.db.yml down -v
+name: wfm-db
+
+services:
+  identity-db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${DB_USER:-app}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-app}
+      POSTGRES_DB: identity
+    expose:
+      - "5432"
+    volumes:
+      - identity-db-data:/var/lib/postgresql/data
+    healthcheck:
+      # -d로 접속 DB를 명시. 없으면 pg_isready가 유저명 동명 DB(app)로 붙어 로그에 FATAL이 남는다.
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-app} -d identity"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  core-db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${DB_USER:-app}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-app}
+      POSTGRES_DB: core
+    expose:
+      - "5432"
+    volumes:
+      - core-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-app} -d core"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # --- Redis: 전역 rate limit 저장소 + 대시보드 집계 캐시 ---
+  # 볼륨을 붙이지 않는다 — 여기 들어가는 건 **잃어도 되는 데이터**뿐이다.
+  # Redis가 죽어도 앱은 동작한다 (rate limit은 인메모리로, 캐시는 미적용으로 폴백).
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    # save "" = 디스크 스냅샷 끔. maxmemory-policy allkeys-lru = 가득 차면 오래된 캐시부터 버림.
+    command: redis-server --save "" --appendonly no --maxmemory 256mb --maxmemory-policy allkeys-lru
+    expose:
+      - "6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+# 데이터는 named volume에 보존 — 앱을 내렸다 올려도 유지된다. (Redis는 캐시라 볼륨 없음)
+volumes:
+  identity-db-data:
+  core-db-data:
+
+# 앱 compose와 공유하는 외부 네트워크. 앱 서비스가 여기로 DB에 연결한다.
+networks:
+  default:
+    name: wfm-net
+    external: true
