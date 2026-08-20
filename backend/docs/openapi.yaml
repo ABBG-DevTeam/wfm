@@ -1,0 +1,2121 @@
+openapi: 3.0.0
+paths:
+  /health:
+    get:
+      operationId: HealthController_check
+      parameters: []
+      responses:
+        '200':
+          description: ''
+      summary: 게이트웨이 상태 확인
+      tags:
+        - health
+  /api/v1/auth/signup:
+    post:
+      operationId: AuthProxyController_signup
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SignupDto'
+      responses:
+        '201':
+          description: ''
+      summary: 회원가입 — 조직(테넌트) + 첫 사용자 생성
+      tags:
+        - auth
+  /api/v1/auth/login:
+    post:
+      operationId: AuthProxyController_login
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginDto'
+      responses:
+        '201':
+          description: ''
+      summary: 로그인 — 검증 후 JWT(accessToken) 발급
+      tags:
+        - auth
+  /api/v1/members:
+    post:
+      operationId: MembersProxyController_create
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateMemberDto'
+      responses:
+        '201':
+          description: ''
+      security:
+        - bearer: []
+      summary: 조직에 멤버 추가 (owner/admin 전용)
+      tags:
+        - members
+  /api/v1/evaluations:
+    get:
+      operationId: EvaluationsProxyController_list
+      parameters: []
+      responses:
+        '200':
+          description: ''
+      security:
+        - bearer: []
+      summary: 평가표 목록 (?pointType=plus|minus)
+      tags:
+        - evaluations · 평가표(진단 항목 마스터)
+    post:
+      operationId: EvaluationsProxyController_create
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateEvaluationDto'
+      responses:
+        '201':
+          description: ''
+      security:
+        - bearer: []
+      summary: 평가표 등록 (owner/admin)
+      tags:
+        - evaluations · 평가표(진단 항목 마스터)
+  /api/v1/evaluations/{id}:
+    get:
+      operationId: EvaluationsProxyController_get
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+      security:
+        - bearer: []
+      summary: 평가표 상세 — 분류·항목까지 한 번에
+      tags:
+        - evaluations · 평가표(진단 항목 마스터)
+    patch:
+      operationId: EvaluationsProxyController_update
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateEvaluationDto'
+      responses:
+        '200':
+          description: ''
+      security:
+        - bearer: []
+      summary: 평가표 수정 (owner/admin)
+      tags:
+        - evaluations · 평가표(진단 항목 마스터)
+    delete:
+      description: 현장에 배정된 표는 409 — 지우면 그 현장의 진단 등록이 항목을 못 찾는다.
+      operationId: EvaluationsProxyController_remove
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+      security:
+        - bearer: []
+      summary: 평가표 삭제 (owner/admin)
+      tags:
+        - evaluations · 평가표(진단 항목 마스터)
+  /api/v1/evaluations/{id}/items:
+    put:
+      description: 화면이 40행을 한 번에 보낸다. 행마다 PATCH를 날리면 중간 실패 시 반만 저장된 표가 남는다.
+      operationId: EvaluationsProxyController_saveItems
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SaveEvaluationItemsDto'
+      responses:
+        '200':
+          description: ''
+      security:
+        - bearer: []
+      summary: 분류·항목 통째로 교체 (owner/admin)
+      tags:
+        - evaluations · 평가표(진단 항목 마스터)
+  /api/v1/sites:
+    get:
+      operationId: SitesProxyController_list
+      parameters: []
+      responses:
+        '200':
+          description: ''
+      security:
+        - bearer: []
+      summary: 현장 목록 (?keyword= &searchField=siteCode|siteName|orderer)
+      tags:
+        - sites · 현장
+    post:
+      operationId: SitesProxyController_create
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateSiteDto'
+      responses:
+        '201':
+          description: ''
+      security:
+        - bearer: []
+      summary: 현장 등록 (owner/admin)
+      tags:
+        - sites · 현장
+  /api/v1/sites/{id}:
+    get:
+      description: 화면이 한 폼이라 따로 부르게 하지 않는다.
+      operationId: SitesProxyController_get
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+      security:
+        - bearer: []
+      summary: 현장 상세 — 라인·직무별 필수서류 포함
+      tags:
+        - sites · 현장
+    patch:
+      operationId: SitesProxyController_update
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateSiteDto'
+      responses:
+        '200':
+          description: ''
+      security:
+        - bearer: []
+      summary: 현장 수정 (owner/admin)
+      tags:
+        - sites · 현장
+    delete:
+      operationId: SitesProxyController_remove
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+      security:
+        - bearer: []
+      summary: 현장 삭제 (owner/admin) — 진단 이력이 있으면 비활성화만 된다
+      tags:
+        - sites · 현장
+  /api/v1/sites/{id}/lines:
+    get:
+      operationId: SitesProxyController_lines
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+      security:
+        - bearer: []
+      summary: 라인 목록 — 진단 등록 2단계
+      tags:
+        - sites · 현장
+  /api/v1/contractors:
+    get:
+      operationId: ContractorsProxyController_list
+      parameters: []
+      responses:
+        '200':
+          description: ''
+      security:
+        - bearer: []
+      summary: contractors · 업체(원도급사·하수급사) 목록
+      tags:
+        - contractors · 업체(원도급사·하수급사)
+    post:
+      operationId: ContractorsProxyController_create
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateContractorDto'
+      responses:
+        '201':
+          description: ''
+      security:
+        - bearer: []
+      summary: contractors · 업체(원도급사·하수급사) 등록
+      tags:
+        - contractors · 업체(원도급사·하수급사)
+  /api/v1/contractors/{id}:
+    get:
+      operationId: ContractorsProxyController_get
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+      security:
+        - bearer: []
+      summary: contractors · 업체(원도급사·하수급사) 상세
+      tags:
+        - contractors · 업체(원도급사·하수급사)
+    patch:
+      operationId: ContractorsProxyController_update
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateContractorDto'
+      responses:
+        '200':
+          description: ''
+      security:
+        - bearer: []
+      summary: contractors · 업체(원도급사·하수급사) 수정
+      tags:
+        - contractors · 업체(원도급사·하수급사)
+    delete:
+      operationId: ContractorsProxyController_remove
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+      security:
+        - bearer: []
+      summary: contractors · 업체(원도급사·하수급사) 삭제
+      tags:
+        - contractors · 업체(원도급사·하수급사)
+  /api/v1/engineers:
+    get:
+      description: 대시보드 제출서류 현황에서 `?docStatus=action`으로 넘어오는 동선을 지원한다.
+      operationId: EngineersProxyController_list
+      parameters: []
+      responses:
+        '200':
+          description: ''
+      security:
+        - bearer: []
+      summary: 기술인 목록 (?siteId= &duty= &docStatus= &keyword= &searchField=)
+      tags:
+        - engineers · 기술인
+    post:
+      operationId: EngineersProxyController_create
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateEngineerDto'
+      responses:
+        '201':
+          description: ''
+      security:
+        - bearer: []
+      summary: 기술인 등록 (owner/admin)
+      tags:
+        - engineers · 기술인
+  /api/v1/engineers/search:
+    get:
+      description: 하수급사를 지정하면 그 소속만 나온다 — 남의 업체 사람에게 감점을 줄 수 없어야 한다.
+      operationId: EngineersProxyController_search
+      parameters: []
+      responses:
+        '200':
+          description: ''
+      security:
+        - bearer: []
+      summary: 진단 등록 5단계 — 대상 기술인 검색 (?keyword= &contractorId=)
+      tags:
+        - engineers · 기술인
+  /api/v1/engineers/{id}:
+    get:
+      operationId: EngineersProxyController_get
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+      security:
+        - bearer: []
+      summary: 기술인 상세 — 제출서류 + 서류상태 판정 근거 포함
+      tags:
+        - engineers · 기술인
+    patch:
+      description: 직무·현장·서류가 바뀌면 서류상태(🔴🟡🟢)를 서버가 다시 계산한다.
+      operationId: EngineersProxyController_update
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateEngineerDto'
+      responses:
+        '200':
+          description: ''
+      security:
+        - bearer: []
+      summary: 기술인 수정 (owner/admin)
+      tags:
+        - engineers · 기술인
+    delete:
+      operationId: EngineersProxyController_remove
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+      security:
+        - bearer: []
+      summary: 기술인 삭제 (owner/admin) — 진단 이력이 있으면 퇴직 처리만 된다
+      tags:
+        - engineers · 기술인
+  /api/v1/diagnostics:
+    get:
+      operationId: DiagnosticsProxyController_list
+      parameters: []
+      responses:
+        '200':
+          description: ''
+      security:
+        - bearer: []
+      summary: 진단 목록 (?point=deducted|increase &approval= &siteId= &quarter=)
+      tags:
+        - diagnostics · 진단(가점·감점)
+    post:
+      description: ⚠️ 점수는 받지 않는다 — 항목 배점 × 건수로 서버가 계산한다.
+      operationId: DiagnosticsProxyController_create
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateDiagnosticDto'
+      responses:
+        '201':
+          description: ''
+      security:
+        - bearer: []
+      summary: 진단 등록 (현장 담당자 포함)
+      tags:
+        - diagnostics · 진단(가점·감점)
+  /api/v1/diagnostics/lookup/classes:
+    get:
+      description: 현장에 배정된 진단표에서만 뽑는다. 다른 현장 항목이 섞이면 안 된다.
+      operationId: DiagnosticsProxyController_classes
+      parameters: []
+      responses:
+        '200':
+          description: ''
+      security:
+        - bearer: []
+      summary: 등록 3단계 — 현장·구분에 맞는 분류 (?siteId=&evlStatus=)
+      tags:
+        - diagnostics · 진단(가점·감점)
+  /api/v1/diagnostics/lookup/items:
+    get:
+      operationId: DiagnosticsProxyController_items
+      parameters: []
+      responses:
+        '200':
+          description: ''
+      security:
+        - bearer: []
+      summary: 등록 4단계 — 분류의 항목·배점 (?classId=)
+      tags:
+        - diagnostics · 진단(가점·감점)
+  /api/v1/diagnostics/{id}:
+    get:
+      operationId: DiagnosticsProxyController_get
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+      security:
+        - bearer: []
+      summary: 진단 상세 — 승인 이력 포함
+      tags:
+        - diagnostics · 진단(가점·감점)
+    patch:
+      operationId: DiagnosticsProxyController_update
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateDiagnosticDto'
+      responses:
+        '200':
+          description: ''
+      security:
+        - bearer: []
+      summary: 진단 수정 — 승인된 건은 수정 불가 (409)
+      tags:
+        - diagnostics · 진단(가점·감점)
+    delete:
+      operationId: DiagnosticsProxyController_remove
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+      security:
+        - bearer: []
+      summary: 진단 삭제 — 승인된 건은 삭제 불가 (409)
+      tags:
+        - diagnostics · 진단(가점·감점)
+  /api/v1/diagnostics/{id}/decision:
+    post:
+      description: 점수 확정은 관리자만. **반려는 사유가 필수다.**
+      operationId: DiagnosticsProxyController_decide
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DecideDiagnosticDto'
+      responses:
+        '201':
+          description: ''
+      security:
+        - bearer: []
+      summary: 승인 · 반려 · 확정 (owner/admin)
+      tags:
+        - diagnostics · 진단(가점·감점)
+  /api/v1/attendances:
+    get:
+      operationId: AttendancesProxyController_list
+      parameters: []
+      responses:
+        '200':
+          description: ''
+      security:
+        - bearer: []
+      summary: 출역 목록 (?siteId= &from= &to=)
+      tags:
+        - attendances · 출역현황
+    post:
+      description: 같은 날·같은 현장 재입력은 새 행이 아니라 **정정**이다(upsert).
+      operationId: AttendancesProxyController_save
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SaveAttendanceDto'
+      responses:
+        '201':
+          description: ''
+      security:
+        - bearer: []
+      summary: 하루치 3구분 저장 (현장 담당자 포함)
+      tags:
+        - attendances · 출역현황
+  /api/v1/attendances/{id}:
+    get:
+      operationId: AttendancesProxyController_get
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+      security:
+        - bearer: []
+      summary: 출역 기록 상세
+      tags:
+        - attendances · 출역현황
+    delete:
+      operationId: AttendancesProxyController_remove
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+      security:
+        - bearer: []
+      summary: 출역 기록 삭제 (owner/admin)
+      tags:
+        - attendances · 출역현황
+  /api/v1/machines:
+    get:
+      operationId: MachinesProxyController_list
+      parameters: []
+      responses:
+        '200':
+          description: ''
+      security:
+        - bearer: []
+      summary: machines · 건설기계 목록
+      tags:
+        - machines · 건설기계
+    post:
+      operationId: MachinesProxyController_create
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateMachineDto'
+      responses:
+        '201':
+          description: ''
+      security:
+        - bearer: []
+      summary: machines · 건설기계 등록
+      tags:
+        - machines · 건설기계
+  /api/v1/machines/{id}:
+    get:
+      operationId: MachinesProxyController_get
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+      security:
+        - bearer: []
+      summary: machines · 건설기계 상세
+      tags:
+        - machines · 건설기계
+    patch:
+      operationId: MachinesProxyController_update
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateMachineDto'
+      responses:
+        '200':
+          description: ''
+      security:
+        - bearer: []
+      summary: machines · 건설기계 수정
+      tags:
+        - machines · 건설기계
+    delete:
+      operationId: MachinesProxyController_remove
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+      security:
+        - bearer: []
+      summary: machines · 건설기계 삭제
+      tags:
+        - machines · 건설기계
+  /api/v1/committees:
+    get:
+      operationId: CommitteesProxyController_list
+      parameters: []
+      responses:
+        '200':
+          description: ''
+      security:
+        - bearer: []
+      summary: 위원회 실적 목록 (?siteId= &year=)
+      tags:
+        - committees · 산업안전보건위원회
+    post:
+      operationId: CommitteesProxyController_save
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SaveCommitteeDto'
+      responses:
+        '201':
+          description: ''
+      security:
+        - bearer: []
+      summary: 분기 실적 저장 (owner/admin) — 처리 ≤ 의결
+      tags:
+        - committees · 산업안전보건위원회
+  /api/v1/committees/{id}:
+    delete:
+      operationId: CommitteesProxyController_remove
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+      security:
+        - bearer: []
+      summary: 위원회 기록 삭제 (owner/admin)
+      tags:
+        - committees · 산업안전보건위원회
+  /api/v1/health-records:
+    get:
+      operationId: HealthRecordsProxyController_list
+      parameters: []
+      responses:
+        '200':
+          description: ''
+      security:
+        - bearer: []
+      summary: 보건 집계 목록 (?siteId= &year=)
+      tags:
+        - health-records · 보건관리
+    post:
+      description: ⚠️ 개인 건강정보는 받지 않는다 — 머릿수만 저장한다.
+      operationId: HealthRecordsProxyController_save
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SaveHealthDto'
+      responses:
+        '201':
+          description: ''
+      security:
+        - bearer: []
+      summary: 분기 집계 저장 (owner/admin)
+      tags:
+        - health-records · 보건관리
+  /api/v1/health-records/{id}:
+    delete:
+      operationId: HealthRecordsProxyController_remove
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+      security:
+        - bearer: []
+      summary: 보건 기록 삭제 (owner/admin)
+      tags:
+        - health-records · 보건관리
+  /api/v1/notices:
+    get:
+      operationId: NoticesProxyController_list
+      parameters: []
+      responses:
+        '200':
+          description: ''
+      security:
+        - bearer: []
+      summary: notices · 공지사항 목록
+      tags:
+        - notices · 공지사항
+    post:
+      operationId: NoticesProxyController_create
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateNoticeDto'
+      responses:
+        '201':
+          description: ''
+      security:
+        - bearer: []
+      summary: notices · 공지사항 등록
+      tags:
+        - notices · 공지사항
+  /api/v1/notices/{id}:
+    get:
+      operationId: NoticesProxyController_get
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+      security:
+        - bearer: []
+      summary: notices · 공지사항 상세
+      tags:
+        - notices · 공지사항
+    patch:
+      operationId: NoticesProxyController_update
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateNoticeDto'
+      responses:
+        '200':
+          description: ''
+      security:
+        - bearer: []
+      summary: notices · 공지사항 수정
+      tags:
+        - notices · 공지사항
+    delete:
+      operationId: NoticesProxyController_remove
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+      security:
+        - bearer: []
+      summary: notices · 공지사항 삭제
+      tags:
+        - notices · 공지사항
+  /api/v1/references:
+    get:
+      operationId: ReferencesProxyController_list
+      parameters: []
+      responses:
+        '200':
+          description: ''
+      security:
+        - bearer: []
+      summary: references · 자료실 목록
+      tags:
+        - references · 자료실
+    post:
+      operationId: ReferencesProxyController_create
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateReferenceDto'
+      responses:
+        '201':
+          description: ''
+      security:
+        - bearer: []
+      summary: references · 자료실 등록
+      tags:
+        - references · 자료실
+  /api/v1/references/{id}:
+    get:
+      operationId: ReferencesProxyController_get
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+      security:
+        - bearer: []
+      summary: references · 자료실 상세
+      tags:
+        - references · 자료실
+    patch:
+      operationId: ReferencesProxyController_update
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateReferenceDto'
+      responses:
+        '200':
+          description: ''
+      security:
+        - bearer: []
+      summary: references · 자료실 수정
+      tags:
+        - references · 자료실
+    delete:
+      operationId: ReferencesProxyController_remove
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+      security:
+        - bearer: []
+      summary: references · 자료실 삭제
+      tags:
+        - references · 자료실
+  /api/v1/vocs:
+    get:
+      operationId: VocsProxyController_list
+      parameters: []
+      responses:
+        '200':
+          description: ''
+      security:
+        - bearer: []
+      summary: VOC 목록 (?status= &category=)
+      tags:
+        - vocs · VOC
+    post:
+      operationId: VocsProxyController_create
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateVocDto'
+      responses:
+        '201':
+          description: ''
+      security:
+        - bearer: []
+      summary: VOC 등록 — 건의는 누구나 올린다
+      tags:
+        - vocs · VOC
+  /api/v1/vocs/{id}:
+    get:
+      operationId: VocsProxyController_get
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+      security:
+        - bearer: []
+      summary: VOC 상세 — 처리 스레드 포함
+      tags:
+        - vocs · VOC
+    delete:
+      operationId: VocsProxyController_remove
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+      security:
+        - bearer: []
+      summary: VOC 삭제 (owner/admin)
+      tags:
+        - vocs · VOC
+  /api/v1/vocs/{id}/replies:
+    post:
+      description: 분리하지 않는다 — 왜 종료됐는지 아무도 모르는 VOC를 막는다.
+      operationId: VocsProxyController_reply
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReplyVocDto'
+      responses:
+        '201':
+          description: ''
+      security:
+        - bearer: []
+      summary: 답변 + 상태 변경 (owner/admin)
+      tags:
+        - vocs · VOC
+  /api/v1/files/upload-url:
+    get:
+      description: >-
+        category: inspection · near-miss · education · document · etc /
+        extension: jpg, png, pdf …
+
+        발급된 URL로 직접 PUT한 뒤 objectKey를 POST /attachments에 넘겨 확정한다. 유효시간 5분.
+      operationId: FilesProxyController_uploadUrl
+      parameters: []
+      responses:
+        '200':
+          description: ''
+      security:
+        - bearer: []
+      summary: 업로드용 presigned URL 발급 (?category &extension)
+      tags:
+        - files · 파일
+  /api/v1/files/download-url:
+    get:
+      description: 비공개 버킷의 파일을 한시적으로 열어 준다. 유효시간 5분.
+      operationId: FilesProxyController_downloadUrl
+      parameters: []
+      responses:
+        '200':
+          description: ''
+      security:
+        - bearer: []
+      summary: 다운로드용 presigned URL 발급 (?objectKey)
+      tags:
+        - files · 파일
+  /api/v1/attachments:
+    post:
+      description: temp 버킷의 파일을 영구 버킷으로 옮기고 대상에 연결한다.
+      operationId: AttachmentsProxyController_attach
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateAttachmentDto'
+      responses:
+        '201':
+          description: ''
+      security:
+        - bearer: []
+      summary: 첨부 확정 (업로드 완료 후 호출)
+      tags:
+        - attachments · 첨부파일
+    get:
+      operationId: AttachmentsProxyController_list
+      parameters: []
+      responses:
+        '200':
+          description: ''
+      security:
+        - bearer: []
+      summary: 대상의 첨부 목록 (?ownerType &ownerId)
+      tags:
+        - attachments · 첨부파일
+  /api/v1/attachments/{id}:
+    delete:
+      operationId: AttachmentsProxyController_remove
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+      security:
+        - bearer: []
+      summary: 첨부 삭제 (DB 행 + 스토리지 오브젝트)
+      tags:
+        - attachments · 첨부파일
+  /api/v1/dashboard/above:
+    get:
+      description: >-
+        화면 한 장이 한 번의 호출로 필요한 걸 다 받는다. **소속에 따라 범위가 자동으로 좁혀진다** — 관리자=전 현장,
+        원도급사=자기 현장. 하수급사·기술인은 403.
+      operationId: DashboardProxyController_above
+      parameters: []
+      responses:
+        '200':
+          description: ''
+      security:
+        - bearer: []
+      summary: 원도급사 대시보드 (?siteId= &year= &quarter=)
+      tags:
+        - dashboard · 대시보드
+  /api/v1/dashboard/under:
+    get:
+      description: 하수급사 계정은 자기 업체 기준으로 좁혀진다. 기술인은 403.
+      operationId: DashboardProxyController_under
+      parameters: []
+      responses:
+        '200':
+          description: ''
+      security:
+        - bearer: []
+      summary: 하수급사 대시보드
+      tags:
+        - dashboard · 대시보드
+  /api/v1/dashboard/engineer:
+    get:
+      description: 기술인 계정은 본인 것만 보인다.
+      operationId: DashboardProxyController_engineer
+      parameters: []
+      responses:
+        '200':
+          description: ''
+      security:
+        - bearer: []
+      summary: 기술인 대시보드
+      tags:
+        - dashboard · 대시보드
+info:
+  title: WFM 안전관리 API
+  description: >-
+    건설현장 안전관리 관리자 API — 현장·협력사·근로자·출역·점검·교육·아차사고·대시보드 (단일 진입점)
+
+
+    **응답 형태**: 성공·실패 모두 `{ code, message, statusCode, payload? }`
+
+
+    **언어**: `Accept-Language: en` 또는 `x-lang: en` (기본 ko) — message가 해당 언어로
+    번역된다.
+  version: 1.0.0
+  contact: {}
+tags: []
+servers: []
+components:
+  securitySchemes:
+    bearer:
+      scheme: bearer
+      bearerFormat: JWT
+      type: http
+  schemas:
+    SignupDto:
+      type: object
+      properties:
+        orgName:
+          type: string
+          example: 더블유에프엠건설
+          description: 조직(테넌트) 이름
+        email:
+          type: string
+          example: admin@example.com
+          description: 로그인 이메일
+        password:
+          type: string
+          example: password123
+          minLength: 8
+          description: 비밀번호(8자 이상)
+      required:
+        - orgName
+        - email
+        - password
+    LoginDto:
+      type: object
+      properties:
+        email:
+          type: string
+          example: admin@example.com
+        password:
+          type: string
+          example: password123
+      required:
+        - email
+        - password
+    CreateMemberDto:
+      type: object
+      properties:
+        email:
+          type: string
+          example: manager@example.com
+        password:
+          type: string
+          example: password123
+          minLength: 8
+        role:
+          type: string
+          enum:
+            - owner
+            - admin
+            - member
+          example: admin
+          description: owner=조직관리자 · admin=안전관리자 · member=현장담당자
+      required:
+        - email
+        - password
+        - role
+    CreateEvaluationDto:
+      type: object
+      properties:
+        name:
+          type: string
+          example: 안전보건 가점활동 (원도급사/하수급사 공통)
+        pointType:
+          type: string
+          enum:
+            - plus
+            - minus
+          description: 가점표 / 감점표
+        itemCount:
+          type: number
+          example: 40
+          description: 문항 정원 (원본은 40)
+      required:
+        - name
+        - pointType
+    UpdateEvaluationDto:
+      type: object
+      properties:
+        name:
+          type: string
+        itemCount:
+          type: number
+        active:
+          type: boolean
+    EvaluationClassDto:
+      type: object
+      properties:
+        id:
+          type: string
+          description: 기존 분류 수정 시에만
+        code:
+          type: string
+          description: 가점표 분류 코드 (감점표는 자유 등록)
+        name:
+          type: string
+          example: 작업중지권 행사
+        sortOrder:
+          type: number
+      required:
+        - name
+    EvaluationItemDto:
+      type: object
+      properties:
+        id:
+          type: string
+        classId:
+          type: string
+        'no':
+          type: number
+          example: 1
+          description: 문항 번호 (1~40)
+        name:
+          type: string
+          example: 위험상황 발생 시 안전확보권(작업중지권) 행사
+        detail:
+          type: string
+        point:
+          type: number
+          example: 0.2
+          description: ⚠️ **배점은 소수다** (0.1 / 0.15 / 0.2 / 0.25). 정수가 아니다.
+      required:
+        - classId
+        - 'no'
+        - name
+        - point
+    SaveEvaluationItemsDto:
+      type: object
+      properties:
+        classes:
+          type: array
+          items:
+            $ref: '#/components/schemas/EvaluationClassDto'
+        items:
+          description: 40행을 통째로 보낸다 (전체 교체)
+          type: array
+          items:
+            $ref: '#/components/schemas/EvaluationItemDto'
+      required:
+        - classes
+        - items
+    SiteLineDto:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+          example: M14
+        sortOrder:
+          type: number
+      required:
+        - name
+    SiteRequiredDocDto:
+      type: object
+      properties:
+        id:
+          type: string
+        duty:
+          type: string
+          enum:
+            - manage
+            - workCommander
+            - attendant
+            - signaler
+            - guide
+            - controller
+            - fireWatch
+            - hazardousGasA
+            - confinedSpace
+            - etc
+          description: 이 서류를 요구하는 직무
+        docName:
+          type: string
+          example: 신호수 교육이수증
+        validity:
+          type: string
+          enum:
+            - original
+            - m1
+            - m3
+            - m6
+            - m12
+            - m18
+            - m24
+            - m36
+          description: 유효기간 — 서류상태 판정의 기준
+        renewalWindowDays:
+          type: number
+          example: 30
+          description: 만료 며칠 전부터 🟡로 볼 것인가
+      required:
+        - duty
+        - docName
+        - validity
+    CreateSiteDto:
+      type: object
+      properties:
+        code:
+          type: string
+          example: PG-2026-01
+        name:
+          type: string
+          example: SK하이닉스 청주 훅업공사
+        startDate:
+          type: string
+          example: '2026-03-02'
+        endDate:
+          type: string
+        orderer:
+          type: string
+          example: SK하이닉스
+        aboveContractorId:
+          type: string
+        evaluationPlusId:
+          type: string
+          description: 배정 가점 진단표 — 진단 등록의 항목이 여기서 나온다
+        evaluationMinusId:
+          type: string
+          description: 배정 감점 진단표
+        machineTarget:
+          type: number
+          example: 30
+          description: 건설기계 투입 목표 대수
+        noAccidentTarget:
+          type: number
+          example: 365
+        noAccidentSince:
+          type: string
+          description: 무재해 기산일 — 사고 시 리셋
+        lines:
+          type: array
+          items:
+            $ref: '#/components/schemas/SiteLineDto'
+        requiredDocs:
+          description: 직무별 필수서류 정의
+          type: array
+          items:
+            $ref: '#/components/schemas/SiteRequiredDocDto'
+      required:
+        - code
+        - name
+        - startDate
+    UpdateSiteDto:
+      type: object
+      properties:
+        code:
+          type: string
+          example: PG-2026-01
+        name:
+          type: string
+          example: SK하이닉스 청주 훅업공사
+        startDate:
+          type: string
+          example: '2026-03-02'
+        endDate:
+          type: string
+        orderer:
+          type: string
+          example: SK하이닉스
+        aboveContractorId:
+          type: string
+        evaluationPlusId:
+          type: string
+          description: 배정 가점 진단표 — 진단 등록의 항목이 여기서 나온다
+        evaluationMinusId:
+          type: string
+          description: 배정 감점 진단표
+        machineTarget:
+          type: number
+          example: 30
+          description: 건설기계 투입 목표 대수
+        noAccidentTarget:
+          type: number
+          example: 365
+        noAccidentSince:
+          type: string
+          description: 무재해 기산일 — 사고 시 리셋
+        lines:
+          type: array
+          items:
+            $ref: '#/components/schemas/SiteLineDto'
+        requiredDocs:
+          description: 직무별 필수서류 정의
+          type: array
+          items:
+            $ref: '#/components/schemas/SiteRequiredDocDto'
+        active:
+          type: boolean
+    ContractorSiteDto:
+      type: object
+      properties:
+        siteId:
+          type: string
+        startDate:
+          type: string
+        endDate:
+          type: string
+        scope:
+          type: string
+      required:
+        - siteId
+    CreateContractorDto:
+      type: object
+      properties:
+        type:
+          type: string
+          enum:
+            - above
+            - under
+          description: 원도급사 / 하수급사
+        name:
+          type: string
+          example: (주)대명이엔지
+        businessNo:
+          type: string
+          example: 456-78-90123
+        representative:
+          type: string
+        phone:
+          type: string
+        email:
+          type: string
+        loginId:
+          type: string
+          description: 로그인 아이디 — 가입이 아니라 관리자가 발급한다
+        slogan:
+          type: string
+        sites:
+          type: array
+          items:
+            $ref: '#/components/schemas/ContractorSiteDto'
+      required:
+        - type
+        - name
+        - businessNo
+    UpdateContractorDto:
+      type: object
+      properties:
+        type:
+          type: string
+          enum:
+            - above
+            - under
+          description: 원도급사 / 하수급사
+        name:
+          type: string
+          example: (주)대명이엔지
+        businessNo:
+          type: string
+          example: 456-78-90123
+        representative:
+          type: string
+        phone:
+          type: string
+        email:
+          type: string
+        loginId:
+          type: string
+          description: 로그인 아이디 — 가입이 아니라 관리자가 발급한다
+        slogan:
+          type: string
+        sites:
+          type: array
+          items:
+            $ref: '#/components/schemas/ContractorSiteDto'
+        active:
+          type: boolean
+    EngineerDocumentDto:
+      type: object
+      properties:
+        id:
+          type: string
+        requiredDocId:
+          type: string
+          description: 충족하는 현장 필수서류 항목
+        docName:
+          type: string
+          example: 신호수 교육이수증
+        issuedAt:
+          type: string
+          description: 발급일 — 만료일은 서버가 계산한다
+        objectKey:
+          type: string
+        fileName:
+          type: string
+      required:
+        - docName
+    CreateEngineerDto:
+      type: object
+      properties:
+        name:
+          type: string
+          example: 홍길동
+        nameEn:
+          type: string
+          example: HONG GILDONG
+        nationality:
+          type: string
+          enum:
+            - domestic
+            - foreign
+        visa:
+          type: string
+          enum:
+            - E-9
+            - E-7-4
+            - H-2
+          description: 외국인만
+        birthDate:
+          type: string
+        phone:
+          type: string
+        contractorId:
+          type: string
+          description: 소속 하수급사
+        siteId:
+          type: string
+        position:
+          type: string
+          enum:
+            - leader
+            - skilled
+            - semiSkilled
+            - helper
+            - etc
+        duty:
+          type: string
+          enum:
+            - manage
+            - workCommander
+            - attendant
+            - signaler
+            - guide
+            - controller
+            - fireWatch
+            - hazardousGasA
+            - confinedSpace
+            - etc
+          description: 안전 직무 — 필수서류 판정의 키
+        workStatus:
+          type: string
+          enum:
+            - active
+            - leave
+            - retired
+        documents:
+          type: array
+          items:
+            $ref: '#/components/schemas/EngineerDocumentDto'
+      required:
+        - name
+    UpdateEngineerDto:
+      type: object
+      properties:
+        name:
+          type: string
+          example: 홍길동
+        nameEn:
+          type: string
+          example: HONG GILDONG
+        nationality:
+          type: string
+          enum:
+            - domestic
+            - foreign
+        visa:
+          type: string
+          enum:
+            - E-9
+            - E-7-4
+            - H-2
+          description: 외국인만
+        birthDate:
+          type: string
+        phone:
+          type: string
+        contractorId:
+          type: string
+          description: 소속 하수급사
+        siteId:
+          type: string
+        position:
+          type: string
+          enum:
+            - leader
+            - skilled
+            - semiSkilled
+            - helper
+            - etc
+        duty:
+          type: string
+          enum:
+            - manage
+            - workCommander
+            - attendant
+            - signaler
+            - guide
+            - controller
+            - fireWatch
+            - hazardousGasA
+            - confinedSpace
+            - etc
+          description: 안전 직무 — 필수서류 판정의 키
+        workStatus:
+          type: string
+          enum:
+            - active
+            - leave
+            - retired
+        documents:
+          type: array
+          items:
+            $ref: '#/components/schemas/EngineerDocumentDto'
+    CreateDiagnosticDto:
+      type: object
+      properties:
+        evlStatus:
+          type: string
+          enum:
+            - IND_PLUS
+            - IND_MINUS
+            - COM_PLUS
+            - COM_MINUS
+          description: 개인/업체 × 가점/감점 4종
+        siteId:
+          type: string
+        lineId:
+          type: string
+        aboveContractorId:
+          type: string
+        contractorId:
+          type: string
+          description: 업체 진단(COM_*)이면 필수
+        engineerId:
+          type: string
+          description: 개인 진단(IND_*)이면 필수
+        itemId:
+          type: string
+          description: 평가표 항목 — 배점이 여기서 나온다
+        caseCount:
+          type: number
+          example: 2
+        detectedAt:
+          type: string
+          example: '2026-07-26T14:30:00Z'
+        place:
+          type: string
+        note:
+          type: string
+      required:
+        - evlStatus
+        - siteId
+        - itemId
+        - caseCount
+        - detectedAt
+    UpdateDiagnosticDto:
+      type: object
+      properties:
+        lineId:
+          type: string
+        contractorId:
+          type: string
+        engineerId:
+          type: string
+        itemId:
+          type: string
+        caseCount:
+          type: number
+        detectedAt:
+          type: string
+        place:
+          type: string
+        note:
+          type: string
+    DecideDiagnosticDto:
+      type: object
+      properties:
+        status:
+          type: string
+          enum:
+            - approved
+            - rejected
+            - confirmed
+        reason:
+          type: string
+          description: '**반려는 사유가 필수다.**'
+      required:
+        - status
+    AttendanceRowDto:
+      type: object
+      properties:
+        group:
+          type: string
+          enum:
+            - worker
+            - manager
+            - engineer
+        male:
+          type: number
+          description: 총원 = 남 + 여 + 기타
+        female:
+          type: number
+        other:
+          type: number
+        foreigner:
+          type: number
+          description: 부분집합 — 합계에 더하지 않는다
+        elderly:
+          type: number
+          description: 부분집합
+        newcomer:
+          type: number
+          description: 부분집합
+      required:
+        - group
+    SaveAttendanceDto:
+      type: object
+      properties:
+        siteId:
+          type: string
+        workDate:
+          type: string
+          example: '2026-07-27'
+        rows:
+          description: 3구분을 한 번에 (같은 날 재입력은 정정)
+          type: array
+          items:
+            $ref: '#/components/schemas/AttendanceRowDto'
+      required:
+        - siteId
+        - workDate
+        - rows
+    CreateMachineDto:
+      type: object
+      properties:
+        siteId:
+          type: string
+        type:
+          type: string
+          enum:
+            - aerialLift
+            - forklift
+            - crane
+            - excavator
+            - etc
+        contractorId:
+          type: string
+        model:
+          type: string
+        plateNo:
+          type: string
+        driver:
+          type: string
+        inspectionDue:
+          type: string
+          description: 정기검사 만료일
+        status:
+          type: string
+          enum:
+            - operating
+            - standby
+            - repair
+            - released
+      required:
+        - siteId
+        - type
+    UpdateMachineDto:
+      type: object
+      properties:
+        siteId:
+          type: string
+        type:
+          type: string
+          enum:
+            - aerialLift
+            - forklift
+            - crane
+            - excavator
+            - etc
+        contractorId:
+          type: string
+        model:
+          type: string
+        plateNo:
+          type: string
+        driver:
+          type: string
+        inspectionDue:
+          type: string
+          description: 정기검사 만료일
+        status:
+          type: string
+          enum:
+            - operating
+            - standby
+            - repair
+            - released
+    SaveCommitteeDto:
+      type: object
+      properties:
+        siteId:
+          type: string
+        year:
+          type: number
+          example: 2026
+        quarter:
+          type: number
+          example: 3
+          description: 1~4
+        heldAt:
+          type: string
+        attendanceRate:
+          type: number
+          example: 95
+          description: 참석률 %
+        resolutions:
+          type: number
+          example: 5
+        processed:
+          type: number
+          example: 3
+          description: 의결 건수를 넘을 수 없다
+      required:
+        - siteId
+        - year
+        - quarter
+    SaveHealthDto:
+      type: object
+      properties:
+        siteId:
+          type: string
+        year:
+          type: number
+          example: 2026
+        quarter:
+          type: number
+          example: 3
+        focusCount:
+          type: number
+          description: 집중관리 대상
+        cardioHighCount:
+          type: number
+          description: 뇌심혈관 고위험군
+        findingCount:
+          type: number
+          description: 유소견자
+        targetCount:
+          type: number
+        examinedCount:
+          type: number
+      required:
+        - siteId
+        - year
+        - quarter
+    CreateNoticeDto:
+      type: object
+      properties:
+        target:
+          type: string
+          enum:
+            - under
+            - engineer
+        subject:
+          type: string
+        content:
+          type: string
+        siteId:
+          type: string
+        pinned:
+          type: boolean
+          description: 상단고정 — 대시보드 실시간 공지가 이 순서를 쓴다
+        writtenAt:
+          type: string
+      required:
+        - target
+        - subject
+    UpdateNoticeDto:
+      type: object
+      properties:
+        target:
+          type: string
+          enum:
+            - under
+            - engineer
+        subject:
+          type: string
+        content:
+          type: string
+        siteId:
+          type: string
+        pinned:
+          type: boolean
+          description: 상단고정 — 대시보드 실시간 공지가 이 순서를 쓴다
+        writtenAt:
+          type: string
+    CreateReferenceDto:
+      type: object
+      properties:
+        subject:
+          type: string
+        content:
+          type: string
+        siteId:
+          type: string
+        lineId:
+          type: string
+        writtenAt:
+          type: string
+      required:
+        - subject
+    UpdateReferenceDto:
+      type: object
+      properties:
+        subject:
+          type: string
+        content:
+          type: string
+        siteId:
+          type: string
+        lineId:
+          type: string
+        writtenAt:
+          type: string
+    CreateVocDto:
+      type: object
+      properties:
+        category:
+          type: string
+          enum:
+            - systemError
+            - improvement
+            - inquiry
+            - etc
+        subject:
+          type: string
+        content:
+          type: string
+        siteId:
+          type: string
+        writerName:
+          type: string
+        writerAffiliation:
+          type: string
+      required:
+        - category
+        - subject
+    ReplyVocDto:
+      type: object
+      properties:
+        body:
+          type: string
+          description: 답변 내용
+        status:
+          type: string
+          enum:
+            - new
+            - received
+            - closed
+            - canceled
+          description: 상태 변경 — 코멘트와 함께만 바꿀 수 있다
+      required:
+        - body
+    CreateAttachmentDto:
+      type: object
+      properties:
+        ownerType:
+          type: string
+          enum:
+            - site
+            - contractor
+            - engineer
+            - engineerDocument
+            - diagnostic
+            - notice
+            - reference
+            - voc
+            - machine
+          description: 붙일 대상 종류 — 다형 연결이라 대상이 늘어도 테이블은 안 는다
+        ownerId:
+          type: string
+          description: 붙일 대상 id
+        objectKey:
+          type: string
+          description: 서버가 발급한 objectKey만 유효하다
+        fileName:
+          type: string
+          example: 안전작업 절차서.pdf
+        contentType:
+          type: string
+        fileSize:
+          type: number
+        caption:
+          type: string
+          description: 사진 설명·촬영 위치
+      required:
+        - ownerType
+        - ownerId
+        - objectKey
+        - fileName
