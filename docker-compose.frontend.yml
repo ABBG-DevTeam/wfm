@@ -1,0 +1,40 @@
+name: wfm-frontend
+
+services:
+  home:
+    build:
+      context: ${HOME_CONTEXT:-./frontend/web}
+      args:
+        VITE_API_BASE: /api/v1
+    ports:
+      - "${HOME_PORT:-3009}:80"
+    networks:
+      - wfm-net
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1/"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+
+  admin:
+    build:
+      context: ${ADMIN_CONTEXT:-./frontend/admin}
+      args:
+        VITE_API_BASE: ""
+        VITE_API_PREFIX: /api/v1
+    ports:
+      - "${ADMIN_PORT:-3010}:80"
+    networks:
+      - wfm-net
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1/"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+
+networks:
+  wfm-net:
+    external: true
+    name: wfm-net
