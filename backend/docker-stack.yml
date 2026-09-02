@@ -1,0 +1,150 @@
+# ──────────────────────────────────────────────────────────────────────────
+# Docker Swarm 스택 예시 — 멀티 서버 + 특정 서비스 스케일아웃용.
+# 단일 서버는 docker-compose.yml로 충분하다. 이 파일은 "서버를 늘릴 때"의 출발점.
+#
+# 핵심 차이(compose 대비):
+#  1) build: 안 함 → 이미지를 레지스트리에 push하고 image:로 지정 (아래 ${REGISTRY})
+#  2) deploy.replicas → 같은 서비스를 여러 인스턴스로. overlay 네트워크의 VIP가 자동 분산(LB).
+#     gateway는 여전히 http://core:3002 (이름)으로 호출 → 코드/주소 변경 없이 모든 복제본에 분산.
+#  3) deploy.placement → 노드 역할(label)로 배치. stateful(DB)은 특정 노드에 고정.
+#
+# 준비:
+#   docker swarm init                                  # 매니저
+#   docker swarm join --token <...> <매니저IP>:2377    # 워커들
+#   docker node update --label-add role=app  <node>    # 앱 노드(들)
+#   docker node update --label-add role=db   <db-node> # DB 노드
+#   # 이미지 빌드+푸시 (CI 권장): docker build --build-arg APP=core -t $REGISTRY/wfm-core:$TAG . && docker push ...
+# 배포:
+#   REGISTRY=ghcr.io/<org> TAG=latest docker stack deploy -c docker-stack.yml wfm
+# 스케일아웃(예: 점검·출역 등록 폭증 → core 3개로):
+#   docker service scale wfm_core=3
+# ──────────────────────────────────────────────────────────────────────────
+
+x-app-env: &app-env
+  NODE_ENV: production
+  LOG_LEVEL: info
+
+services:
+  gateway:
+    image: ${REGISTRY:-local}/wfm-gateway:${TAG:-latest}
+    environment:
+      <<: *app-env
+      HTTP_PORT: 3000
+      JWT_SECRET: ${JWT_SECRET:?운영 시크릿 필수}
+      IDENTITY_HTTP_URL: http://identity:3001 # overlay에서 서비스명이 VIP로 풀림(복제본에 분산)
+      CORE_HTTP_URL: http://core:3002
+      CORS_ORIGINS: ${CORS_ORIGINS:-}
+    ports:
+      - "${GATEWAY_PORT:-8085}:3000" # 외부 진입점은 gateway뿐 (앞단에 리버스프록시+TLS 권장)
+    networks: [appnet]
+    deploy:
+      replicas: 2 # gateway도 여러 개 가능. 단, rate limit이 인메모리라 인스턴스별로 적용됨(전역 제한은 Redis 스토리지로 확장)
+      placement:
+        constraints: [node.labels.role == app]
+    depends_on: [identity, core]
+
+  identity:
+    image: ${REGISTRY:-local}/wfm-identity:${TAG:-latest}
+    environment:
+      <<: *app-env
+      HTTP_PORT: 3001
+      GRPC_URL: 0.0.0.0:50051
+      DATABASE_URL: postgres://${DB_USER:-app}:${DB_PASSWORD:?운영 비번 필수}@identity-db:5432/identity
+      JWT_SECRET: ${JWT_SECRET:?운영 시크릿 필수}
+    networks: [appnet]
+    deploy:
+      replicas: 1
+      placement:
+        constraints: [node.labels.role == app]
+
+  core:
+    image: ${REGISTRY:-local}/wfm-core:${TAG:-latest}
+    environment:
+      <<: *app-env
+      HTTP_PORT: 3002
+      DATABASE_URL: postgres://${DB_USER:-app}:${DB_PASSWORD:?운영 비번 필수}@core-db:5432/core
+      IDENTITY_GRPC_URL: identity:50051
+    networks: [appnet]
+    deploy:
+      # ── 스케일아웃 지점 ── 현장·근로자 수가 늘면 이 숫자만 올린다(또는 docker service scale).
+      # 무상태라 복제본을 늘려도 됨.
+      replicas: 2
+      placement:
+        constraints: [node.labels.role == app]
+
+  # ── stateful: DB는 특정 노드에 고정(볼륨이 노드 로컬). 운영에선 관리형 DB로 빼는 것을 권장 ──
+  identity-db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${DB_USER:-app}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?운영 비번 필수}
+      POSTGRES_DB: identity
+    volumes: [identity-db-data:/var/lib/postgresql/data]
+    networks: [appnet]
+    deploy:
+      replicas: 1
+      placement:
+        constraints: [node.labels.role == db] # DB 노드 고정
+
+  core-db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${DB_USER:-app}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?운영 비번 필수}
+      POSTGRES_DB: core
+    volumes: [core-db-data:/var/lib/postgresql/data]
+    networks: [appnet]
+    deploy:
+      replicas: 1
+      placement:
+        constraints: [node.labels.role == db]
+
+  # ── 관측성: promtail은 global(모든 노드에서 그 노드의 컨테이너 로그 수집) ──
+  loki:
+    image: grafana/loki:3.2.0
+    command: -config.file=/etc/loki/local-config.yaml
+    volumes:
+      - ./observability/loki-config.yaml:/etc/loki/local-config.yaml
+      - loki-data:/loki
+    networks: [appnet]
+    deploy:
+      replicas: 1
+      placement:
+        constraints: [node.labels.role == db] # 로그 보존도 stateful → db 노드에 둠(또는 전용 노드)
+
+  promtail:
+    image: grafana/promtail:3.2.0
+    command: -config.file=/etc/promtail/config.yaml
+    volumes:
+      - ./observability/promtail-config.yaml:/etc/promtail/config.yaml
+      - /var/run/docker.sock:/var/run/docker.sock
+    networks: [appnet]
+    deploy:
+      mode: global # ★ 모든 노드에 1개씩 — 각 노드의 컨테이너 로그를 수집해 loki로 전송
+
+  grafana:
+    image: grafana/grafana:11.3.0
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Admin
+      GF_AUTH_DISABLE_LOGIN_FORM: "true"
+    volumes:
+      - ./observability/grafana-datasources.yaml:/etc/grafana/provisioning/datasources/loki.yaml
+    ports:
+      - "${GRAFANA_PORT:-3300}:3000" # 운영에선 내부망/프록시 뒤로 (익명 Admin 노출 주의)
+    networks: [appnet]
+    deploy:
+      replicas: 1
+      placement:
+        constraints: [node.labels.role == db]
+
+networks:
+  appnet:
+    driver: overlay
+    driver_opts:
+      encrypted: "true" # ★ 노드 간 트래픽 암호화 — cross-server gRPC/HTTP(평문)를 overlay가 감싼다
+
+volumes:
+  identity-db-data:
+  core-db-data:
+  loki-data:
